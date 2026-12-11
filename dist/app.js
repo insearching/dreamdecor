@@ -19,16 +19,25 @@ function createImageCarousel(root, images, label) {
   let touchStartX = 0;
 
   const wrap = (value) => (value + images.length) % images.length;
-  const goTo = (value) => {
-    index = wrap(value);
-    const positions = ['previous', 'active', 'next'];
-    track.innerHTML = positions.map((position, offset) => {
-      const imageIndex = wrap(index + offset - 1);
-      const folder = label === 'Events' ? 'events' : 'reviews';
-      return `<button class="image-carousel-card ${position}" type="button" data-index="${imageIndex}" aria-label="${label} ${imageIndex + 1} of ${images.length}"><img src="assets/${folder}/${images[imageIndex]}" alt="" decoding="async" loading="lazy" /></button>`;
-    }).join('');
+  const renderDots = () => {
     dots.innerHTML = images.map((_, dotIndex) => `<button class="image-carousel-dot${dotIndex === index ? ' is-active' : ''}" type="button" aria-label="Go to ${label.toLowerCase()} ${dotIndex + 1}" aria-current="${dotIndex === index ? 'true' : 'false'}"></button>`).join('');
     dots.querySelectorAll('button').forEach((dot, dotIndex) => dot.addEventListener('click', () => { goTo(dotIndex); restart(); }));
+  };
+  const goTo = (value) => {
+    index = wrap(value);
+    const midpoint = Math.floor(images.length / 2);
+    track.querySelectorAll('.image-carousel-card').forEach((card, imageIndex) => {
+      const distance = ((imageIndex - index + images.length + midpoint) % images.length) - midpoint;
+      const position = distance === 0 ? 'active' : distance === -1 ? 'previous' : distance === 1 ? 'next' : distance === -2 ? 'far-previous' : distance === 2 ? 'far-next' : 'is-hidden';
+      card.className = `image-carousel-card ${position}`;
+    });
+    root.classList.remove('is-changing');
+    requestAnimationFrame(() => root.classList.add('is-changing'));
+    renderDots();
+  };
+  const buildCards = () => {
+    const folder = label === 'Events' ? 'events' : 'reviews';
+    track.innerHTML = images.map((image, imageIndex) => `<button class="image-carousel-card" type="button" data-index="${imageIndex}" aria-label="${label} ${imageIndex + 1} of ${images.length}"><img src="assets/${folder}/${image}" alt="" decoding="async" loading="lazy" /></button>`).join('');
     track.querySelectorAll('.image-carousel-card').forEach((card) => card.addEventListener('click', () => { goTo(Number(card.dataset.index)); restart(); }));
   };
   const restart = () => { clearInterval(timer); timer = setInterval(() => goTo(index + 1), 5000); };
@@ -51,6 +60,7 @@ function createImageCarousel(root, images, label) {
     root.removeEventListener('touchstart', touchStartHandler);
     root.removeEventListener('touchend', touchEndHandler);
   };
+  buildCards();
   goTo(0);
   restart();
 }
@@ -69,6 +79,58 @@ eventTabs.forEach((tab) => tab.addEventListener('click', () => loadEvents(tab.da
 loadEvents('weddings');
 
 createImageCarousel(document.querySelector('[data-carousel="reviews"]'), reviewImages, 'Reviews');
+
+function createProjectCarousel() {
+  const carousel = document.querySelector('#carousel');
+  const slides = [...document.querySelectorAll('.project-slide')];
+  const dots = document.querySelector('#dots');
+  if (!carousel || !slides.length || !dots) return;
+  let index = 0;
+  let timer;
+  const render = (nextIndex) => {
+    index = (nextIndex + slides.length) % slides.length;
+    slides.forEach((slide, slideIndex) => slide.classList.toggle('active', slideIndex === index));
+    dots.querySelectorAll('button').forEach((dot, dotIndex) => {
+      dot.classList.toggle('active', dotIndex === index);
+      dot.setAttribute('aria-current', String(dotIndex === index));
+    });
+    carousel.classList.remove('is-changing');
+    requestAnimationFrame(() => carousel.classList.add('is-changing'));
+  };
+  const restart = () => { clearInterval(timer); timer = setInterval(() => render(index + 1), 5500); };
+  dots.innerHTML = slides.map((_, dotIndex) => `<button class="dot${dotIndex === 0 ? ' active' : ''}" type="button" aria-label="Go to project ${dotIndex + 1}" aria-current="${dotIndex === 0}"></button>`).join('');
+  dots.querySelectorAll('button').forEach((dot, dotIndex) => dot.addEventListener('click', () => { render(dotIndex); restart(); }));
+  document.querySelector('#prev')?.addEventListener('click', () => { render(index - 1); restart(); });
+  document.querySelector('#next')?.addEventListener('click', () => { render(index + 1); restart(); });
+  render(0);
+  restart();
+}
+
+createProjectCarousel();
+
+function setupScrollReveals() {
+  const selectors = ['.section-heading', '.story-long-grid > div', '.service-card', '.event-showcase', '.create-intro > *', '.create-grid', '.closing-note', '.project-meta', '.review-carousel', '.process-grid > div', '.process-note', '.contact-copy', '.quote-form', '.site-footer > *'];
+  const targets = [...new Set(selectors.flatMap((selector) => [...document.querySelectorAll(selector)]))];
+  targets.forEach((element, index) => {
+    if (element.closest('.hero')) return;
+    const direction = index % 4 === 0 ? 'from-left' : index % 4 === 1 ? 'from-right' : index % 4 === 2 ? 'from-bottom' : 'fade-in';
+    element.classList.add('scroll-reveal', direction);
+  });
+  if (!('IntersectionObserver' in window)) {
+    targets.forEach((element) => element.classList.add('is-visible'));
+    return;
+  }
+  const observer = new IntersectionObserver((entries, instance) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      instance.unobserve(entry.target);
+    });
+  }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
+  targets.forEach((element) => observer.observe(element));
+}
+
+setupScrollReveals();
 
 document.querySelector('#menuToggle')?.addEventListener('click', () => {
   document.querySelector('.nav-links')?.classList.toggle('open');
