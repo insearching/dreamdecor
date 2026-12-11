@@ -1,2 +1,87 @@
-const slides=[...document.querySelectorAll('.project-slide')];let current=0;const dots=document.querySelector('#dots');slides.forEach((_,i)=>{const dot=document.createElement('button');dot.className='dot'+(i===0?' active':'');dot.ariaLabel=`Go to project ${i+1}`;dot.onclick=()=>showSlide(i);dots.append(dot)});function showSlide(i){current=(i+slides.length)%slides.length;slides.forEach((s,n)=>s.classList.toggle('active',n===current));[...dots.children].forEach((d,n)=>d.classList.toggle('active',n===current))}document.querySelector('#next').onclick=()=>showSlide(current+1);document.querySelector('#prev').onclick=()=>showSlide(current-1);document.querySelector('#menuToggle').onclick=()=>document.querySelector('.nav-links').classList.toggle('open');
-const copy={en:{navStory:'Our story',navServices:'What we do',navWork:'Selected work',navCta:'Start a project',heroEyebrow:'Chicago · gatherings with feeling',heroTitle:'Rooms that feel<br><em>like you.</em>',heroText:'DreamDecor creates warm, expressive spaces for the moments you want to remember.',heroButton:'Tell us your dream',storyEyebrow:'The DreamDecor approach',storyTitle:'A little wonder,<br><em>beautifully held.</em>',storyText:'From first sketch to final candle, we design gatherings that feel effortless, personal, and unmistakably yours.',storySmall:'We believe the best decor does more than look beautiful. It gives people a reason to linger.',servicesEyebrow:'What we do',servicesTitle:'Details that set<br><em>the mood.</em>',service1Title:'Table stories',service1Text:'Layered tablescapes, florals, linens, and little details guests notice.',service2Title:'Styled spaces',service2Text:'A complete visual direction for intimate dinners, celebrations, and launches.',service3Title:'The finishing touch',service3Text:'Signage, stationery, welcome moments, and thoughtful keepsakes.',workEyebrow:'Selected work',workTitle:'Made for the<br><em>in-between moments.</em>',contactEyebrow:'Have something in mind?',contactTitle:'Let’s make room<br><em>for wonder.</em>',contactText:'Tell us a little about your gathering and we’ll be in touch with the next thoughtful step.',formName:'Your name',formEmail:'Email address',formType:'What are you planning?',formMessage:'A few details',formButton:'Send inquiry'},uk:{navStory:'Наша історія',navServices:'Що ми робимо',navWork:'Наші проєкти',navCta:'Почати проєкт',heroEyebrow:'Чикаго · події з настроєм',heroTitle:'Простори, що<br><em>схожі на вас.</em>',heroText:'DreamDecor створює теплі, виразні простори для моментів, які хочеться пам’ятати.',heroButton:'Розкажіть про мрію',storyEyebrow:'Підхід DreamDecor',storyTitle:'Трохи дива,<br><em>бережно створеного.</em>',storyText:'Від першого ескізу до останньої свічки ми створюємо події, що відчуваються легко, особисто й по-справжньому вашими.',storySmall:'Найкращий декор не лише красивий. Він дає людям привід залишитися довше.',servicesEyebrow:'Що ми робимо',servicesTitle:'Деталі, що<br><em>створюють настрій.</em>',service1Title:'Історії столу',service1Text:'Багатошарові сервірування, квіти, текстиль і маленькі деталі, які помічають гості.',service2Title:'Стиль простору',service2Text:'Цілісне візуальне рішення для камерних вечерь, свят і запусків.',service3Title:'Останній штрих',service3Text:'Таблички, поліграфія, welcome-зони та продумані подарунки.',workEyebrow:'Наші проєкти',workTitle:'Створено для<br><em>особливих моментів.</em>',contactEyebrow:'Маєте задум?',contactTitle:'Залишимо місце<br><em>для дива.</em>',contactText:'Розкажіть трохи про вашу подію — і ми запропонуємо наступний крок.',formName:'Ваше ім’я',formEmail:'Електронна пошта',formType:'Що ви плануєте?',formMessage:'Кілька деталей',formButton:'Надіслати запит'}};let lang='en';document.querySelector('#languageToggle').onclick=()=>{lang=lang==='en'?'uk':'en';document.querySelector('#languageToggle').textContent=lang==='en'?'UA':'EN';document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=copy[lang][el.dataset.i18n]})};document.querySelector('#quoteForm').onsubmit=e=>{e.preventDefault();document.querySelector('#formNote').textContent=lang==='en'?'Thank you — this demo inquiry is ready for the owner workflow.':'Дякуємо — цей демо-запит готовий для робочого процесу власника.';e.target.reset()};
+const eventGroups = {
+  weddings: ['event-03.jpg', 'event-06.jpg', 'event-09.jpg', 'event-14.jpg', 'event-18.jpg', 'event-23.jpg'],
+  showers: ['event-02.jpg', 'event-07.jpg', 'event-11.jpg', 'event-16.jpg', 'event-20.jpg', 'event-25.jpg'],
+  family: ['event-01.jpg', 'event-05.jpg', 'event-10.jpg', 'event-15.jpg', 'event-19.jpg', 'event-22.jpg'],
+  private: ['event-04.jpg', 'event-08.jpg', 'event-12.jpg', 'event-13.jpg', 'event-17.jpg', 'event-21.jpg', 'event-24.jpg'],
+};
+
+const reviewImages = ['review-01.jpg', 'review-02.jpg', 'review-03.jpg', 'review-04.jpg', 'review-05.jpg', 'review-06.jpg', 'review-07.jpg', 'review-08.jpg'];
+
+function createImageCarousel(root, images, label) {
+  if (!root || !images.length) return;
+  root._carouselCleanup?.();
+  const track = root.querySelector('.image-carousel-track');
+  const dots = root.parentElement.querySelector('.image-carousel-dots');
+  const previous = root.querySelector('.image-carousel-prev');
+  const next = root.querySelector('.image-carousel-next');
+  let index = 0;
+  let timer;
+  let touchStartX = 0;
+
+  const wrap = (value) => (value + images.length) % images.length;
+  const goTo = (value) => {
+    index = wrap(value);
+    const positions = ['previous', 'active', 'next'];
+    track.innerHTML = positions.map((position, offset) => {
+      const imageIndex = wrap(index + offset - 1);
+      const folder = label === 'Events' ? 'events' : 'reviews';
+      return `<button class="image-carousel-card ${position}" type="button" data-index="${imageIndex}" aria-label="${label} ${imageIndex + 1} of ${images.length}"><img src="assets/${folder}/${images[imageIndex]}" alt="" decoding="async" loading="lazy" /></button>`;
+    }).join('');
+    dots.innerHTML = images.map((_, dotIndex) => `<button class="image-carousel-dot${dotIndex === index ? ' is-active' : ''}" type="button" aria-label="Go to ${label.toLowerCase()} ${dotIndex + 1}" aria-current="${dotIndex === index ? 'true' : 'false'}"></button>`).join('');
+    dots.querySelectorAll('button').forEach((dot, dotIndex) => dot.addEventListener('click', () => { goTo(dotIndex); restart(); }));
+    track.querySelectorAll('.image-carousel-card').forEach((card) => card.addEventListener('click', () => { goTo(Number(card.dataset.index)); restart(); }));
+  };
+  const restart = () => { clearInterval(timer); timer = setInterval(() => goTo(index + 1), 5000); };
+
+  const previousHandler = () => { goTo(index - 1); restart(); };
+  const nextHandler = () => { goTo(index + 1); restart(); };
+  const touchStartHandler = (event) => { touchStartX = event.changedTouches[0].clientX; };
+  const touchEndHandler = (event) => {
+    const distance = event.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(distance) > 40) { goTo(index + (distance < 0 ? 1 : -1)); restart(); }
+  };
+  previous.addEventListener('click', previousHandler);
+  next.addEventListener('click', nextHandler);
+  root.addEventListener('touchstart', touchStartHandler, { passive: true });
+  root.addEventListener('touchend', touchEndHandler, { passive: true });
+  root._carouselCleanup = () => {
+    clearInterval(timer);
+    previous.removeEventListener('click', previousHandler);
+    next.removeEventListener('click', nextHandler);
+    root.removeEventListener('touchstart', touchStartHandler);
+    root.removeEventListener('touchend', touchEndHandler);
+  };
+  goTo(0);
+  restart();
+}
+
+const eventRoot = document.querySelector('[data-carousel="events"]');
+const eventTabs = [...document.querySelectorAll('.event-tab')];
+const loadEvents = (category) => {
+  eventTabs.forEach((tab) => {
+    const active = tab.dataset.eventCategory === category;
+    tab.classList.toggle('is-active', active);
+    tab.setAttribute('aria-selected', String(active));
+  });
+  createImageCarousel(eventRoot, eventGroups[category], 'Events');
+};
+eventTabs.forEach((tab) => tab.addEventListener('click', () => loadEvents(tab.dataset.eventCategory)));
+loadEvents('weddings');
+
+createImageCarousel(document.querySelector('[data-carousel="reviews"]'), reviewImages, 'Reviews');
+
+document.querySelector('#menuToggle')?.addEventListener('click', () => {
+  document.querySelector('.nav-links')?.classList.toggle('open');
+});
+
+const siteLanguageToggle = document.querySelector('#languageToggle');
+siteLanguageToggle?.addEventListener('click', () => {
+  siteLanguageToggle.textContent = siteLanguageToggle.textContent === 'UA' ? 'EN' : 'UA';
+});
+
+document.querySelector('#quoteForm')?.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const note = document.querySelector('#formNote');
+  if (note) note.textContent = 'Thank you — this demo inquiry is ready for the owner workflow.';
+  event.target.reset();
+});

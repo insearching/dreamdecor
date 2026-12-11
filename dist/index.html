@@ -7,7 +7,7 @@
     <title>DreamDecor — thoughtful decor for memorable gatherings</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="overrides.css" />
     <link rel="stylesheet" href="founder.css" />
@@ -43,17 +43,6 @@
         </div>
       </section>
 
-      <section class="intro section-pad" id="story">
-        <p class="eyebrow" data-i18n="storyEyebrow">The DreamDecor approach</p>
-        <div class="intro-grid">
-          <h2 data-i18n="storyTitle">A little wonder,<br /><em>beautifully held.</em></h2>
-          <div>
-            <p class="large-copy" data-i18n="storyText">From first sketch to final candle, we design gatherings that feel effortless, personal, and unmistakably yours.</p>
-            <p class="muted-copy" data-i18n="storySmall">We believe the best decor does more than look beautiful. It gives people a reason to linger.</p>
-          </div>
-        </div>
-      </section>
-
       <section class="story-long section-pad">
         <div class="section-heading"><div><p class="eyebrow">A founder’s story · Наша історія</p><h2>Every great dream begins<br /><em>with a little story.</em></h2></div><span class="section-index">02 / 05</span></div>
         <div class="story-long-grid"><div><p class="large-copy">Hi, I’m Uliana, the founder of Dream Decor by Uliana.</p><p>My journey into event decor began with a simple desire to create a special surprise for my sister. My very first backdrop was far from perfect — but when I saw the joy in her eyes, I realized I wanted to create more.</p><p>That’s how Dream Decor was born: from a little dream into a meaningful business built on creativity, dedication, continuous growth, and attention to every detail.</p></div><div><p>Today, every project starts by listening. From intimate proposals to elegant weddings, family celebrations, and grand events, we transform your ideas into something personal and meaningful.</p><p>Decor is more than flowers, fabrics, or arrangements. It is the atmosphere you feel when you walk into a room — the excitement, the smiles, and the memories you cherish for years.</p><p class="signature">Your dream. Our inspiration.<br /><em>With love, Uliana</em><small>Founder of Dream Decor by Uliana</small></p></div></div>
@@ -66,7 +55,20 @@
           <article class="service-card"><div class="service-number">02</div><h3 data-i18n="service2Title">Styled spaces</h3><p data-i18n="service2Text">A complete visual direction for intimate dinners, celebrations, and launches.</p><span class="service-line"></span></article>
           <article class="service-card"><div class="service-number">03</div><h3 data-i18n="service3Title">The finishing touch</h3><p data-i18n="service3Text">Signage, stationery, welcome moments, and thoughtful keepsakes.</p><span class="service-line"></span></article>
         </div>
-        <div class="event-list-wrap"><p class="eyebrow" data-i18n="eventsEyebrow">Events we decorate</p><div class="event-list"><span>Weddings · Весілля</span><span>Bridal Showers · Передвесільні вечірки</span><span>Wedding Ceremonies · Весільні церемонії</span><span>Church Wedding Decor · Весільне оформлення церков</span><span>Anniversaries · Річниці</span><span>Birthday Parties · Дні народження</span><span>Baptisms &amp; Christenings · Хрестини</span><span>First Communions · Перше причастя</span><span>Baby Showers · Свята майбутніх мам</span><span>Gender Reveal Parties · Вечірки з розкриття статі дитини</span><span>Graduation Parties · Випускні</span><span>Corporate Events · Корпоративні заходи</span><span>Private Celebrations · Приватні святкування</span><span>Other Special Occasions · Інші особливі події</span></div></div>
+        <div class="event-showcase" id="eventShowcase">
+          <div class="event-tabs" role="tablist" aria-label="Event categories">
+            <button class="event-tab is-active" type="button" role="tab" aria-selected="true" data-event-category="weddings">Weddings</button>
+            <button class="event-tab" type="button" role="tab" aria-selected="false" data-event-category="showers">Showers &amp; milestones</button>
+            <button class="event-tab" type="button" role="tab" aria-selected="false" data-event-category="family">Birthdays &amp; family</button>
+            <button class="event-tab" type="button" role="tab" aria-selected="false" data-event-category="private">Corporate &amp; private</button>
+          </div>
+          <div class="image-carousel" data-carousel="events" aria-label="Event decor gallery">
+            <button class="image-carousel-arrow image-carousel-prev" type="button" aria-label="Previous event photo">←</button>
+            <div class="image-carousel-track"></div>
+            <button class="image-carousel-arrow image-carousel-next" type="button" aria-label="Next event photo">→</button>
+          </div>
+          <div class="image-carousel-dots" aria-label="Event photos"></div>
+        </div>
       </section>
 
       <section class="create section-pad">
@@ -88,7 +90,12 @@
 
       <section class="reviews section-pad" id="reviews">
         <div class="section-heading"><div><p class="eyebrow">Kind words</p><h2>Stories from<br /><em>our clients.</em></h2></div><span class="section-index">04 / 05</span></div>
-        <div class="review-carousel"><article class="review active"><p>“A beautiful, thoughtful experience from the first conversation to the final detail.”</p><span>DreamDecor client · Chicago</span></article><article class="review"><p>“Uliana understood the feeling we wanted and turned it into something even better than we imagined.”</p><span>DreamDecor client · Chicago suburbs</span></article><article class="review"><p>“Every corner felt personal. Our guests are still talking about the atmosphere.”</p><span>DreamDecor client · Chicago</span></article></div>
+        <div class="image-carousel review-carousel" data-carousel="reviews" aria-label="Client review gallery">
+          <button class="image-carousel-arrow image-carousel-prev" type="button" aria-label="Previous review">←</button>
+          <div class="image-carousel-track"></div>
+          <button class="image-carousel-arrow image-carousel-next" type="button" aria-label="Next review">→</button>
+        </div>
+        <div class="image-carousel-dots" aria-label="Client reviews"></div>
       </section>
 
       <section class="process section-pad">
