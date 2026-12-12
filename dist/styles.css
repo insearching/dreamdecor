@@ -5,3 +5,11 @@ html,body{max-width:100%;overflow-x:hidden}body{font-family:'Montserrat',sans-se
 @media(max-width:700px){.site-header{padding:1rem 1.25rem}.section-pad{padding-block:5rem}.event-showcase{margin-top:3rem}.event-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.5rem}.event-tab{flex:0 0 auto;font-size:.875rem}.image-carousel{gap:.5rem;min-height:360px}.image-carousel-track{width:100%}.image-carousel-card{height:330px;width:72vw}.image-carousel-card.previous{transform:translateX(-58%) translateY(22px) scale(.7)}.image-carousel-card.next{transform:translateX(58%) translateY(22px) scale(.7)}.image-carousel-arrow{height:44px;width:44px}.reviews .image-carousel{min-height:440px}.reviews .image-carousel-card{height:420px;width:60vw}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.image-carousel-card{transition:none}}
 body *{font-family:'Montserrat',sans-serif!important}body h1 em,body h2 em,body .signature,body .closing-note{font-family:'Pacifico',cursive!important}
+.hero-image{background-image:url('assets/header-detail.jpg')}
+.nav-cta{background:var(--ink);border:1px solid var(--ink);color:var(--cream);padding:.8rem 1rem;opacity:1!important}
+.reviews .review-carousel{margin-inline:auto;width:min(94vw,1280px)}
+.reviews .image-carousel-track{width:min(86vw,1100px)}
+.hero-copy.reveal{animation:hero-fade-in 1.15s ease both}
+.hero-copy>*{animation:hero-fade-in .85s ease both}
+.hero-copy>.eyebrow{animation-delay:.08s}.hero-copy>h1{animation-delay:.18s}.hero-copy>.hero-text{animation-delay:.28s}.hero-copy>.button{animation-delay:.38s}
+@keyframes hero-fade-in{from{opacity:0}to{opacity:1}}
