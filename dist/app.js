@@ -17,6 +17,8 @@ function createImageCarousel(root, images, label) {
   let index = 0;
   let timer;
   let touchStartX = 0;
+  let isVisible = false;
+  let visibilityObserver;
 
   const wrap = (value) => (value + images.length) % images.length;
   const renderDots = () => {
@@ -36,11 +38,16 @@ function createImageCarousel(root, images, label) {
     renderDots();
   };
   const buildCards = () => {
-    const folder = label === 'Events' ? 'events' : 'reviews';
+  const folder = label === 'Events' ? 'events' : label === 'Details' ? 'details' : 'reviews';
     track.innerHTML = images.map((image, imageIndex) => `<button class="image-carousel-card" type="button" data-index="${imageIndex}" aria-label="${label} ${imageIndex + 1} of ${images.length}"><img src="assets/${folder}/${image}" alt="" decoding="async" loading="lazy" /></button>`).join('');
     track.querySelectorAll('.image-carousel-card').forEach((card) => card.addEventListener('click', () => { goTo(Number(card.dataset.index)); restart(); }));
   };
-  const restart = () => { clearInterval(timer); timer = setInterval(() => goTo(index + 1), 5000); };
+  const pause = () => { clearInterval(timer); timer = undefined; };
+  const restart = () => {
+    pause();
+    if (!isVisible) return;
+    timer = setInterval(() => goTo(index + 1), 5000);
+  };
 
   const previousHandler = () => { goTo(index - 1); restart(); };
   const nextHandler = () => { goTo(index + 1); restart(); };
@@ -54,7 +61,8 @@ function createImageCarousel(root, images, label) {
   root.addEventListener('touchstart', touchStartHandler, { passive: true });
   root.addEventListener('touchend', touchEndHandler, { passive: true });
   root._carouselCleanup = () => {
-    clearInterval(timer);
+    pause();
+    visibilityObserver?.disconnect();
     previous.removeEventListener('click', previousHandler);
     next.removeEventListener('click', nextHandler);
     root.removeEventListener('touchstart', touchStartHandler);
@@ -62,7 +70,16 @@ function createImageCarousel(root, images, label) {
   };
   buildCards();
   goTo(0);
-  restart();
+  if ('IntersectionObserver' in window) {
+    visibilityObserver = new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting;
+      if (isVisible) restart(); else pause();
+    }, { threshold: 0.15 });
+    visibilityObserver.observe(root);
+  } else {
+    // Without a visibility API, keep manual navigation available but do not auto-rotate.
+    isVisible = false;
+  }
 }
 
 const eventRoot = document.querySelector('[data-carousel="events"]');
@@ -80,6 +97,9 @@ loadEvents('weddings');
 
 createImageCarousel(document.querySelector('[data-carousel="reviews"]'), reviewImages, 'Reviews');
 
+const detailImages = ['b0006.jpg', 'Photo-18.jpg', 'p190.jpg', '20260627_161551.jpg', 'photo25.jpg', 'a084.jpg', '20260214_154907.jpg', 'a083.jpg', 'IMG_20240914_113837_538.jpg', '20250329_204726.jpg', 'i068.jpg', '20261108_141410.jpg', 'IMG_20260822_194111_980.jpg', '20260919_175049.jpg', 'IMG_20240914_113846_213.jpg', 'IMG_20250209_151918_771.jpg'];
+createImageCarousel(document.querySelector('[data-carousel="details"]'), detailImages, 'Details');
+
 function createProjectCarousel() {
   const carousel = document.querySelector('#carousel');
   const slides = [...document.querySelectorAll('.project-slide')];
@@ -87,6 +107,8 @@ function createProjectCarousel() {
   if (!carousel || !slides.length || !dots) return;
   let index = 0;
   let timer;
+  let isVisible = false;
+  let visibilityObserver;
   const render = (nextIndex) => {
     index = (nextIndex + slides.length) % slides.length;
     slides.forEach((slide, slideIndex) => slide.classList.toggle('active', slideIndex === index));
@@ -97,13 +119,27 @@ function createProjectCarousel() {
     carousel.classList.remove('is-changing');
     requestAnimationFrame(() => carousel.classList.add('is-changing'));
   };
-  const restart = () => { clearInterval(timer); timer = setInterval(() => render(index + 1), 5500); };
+  const pause = () => { clearInterval(timer); timer = undefined; };
+  const restart = () => {
+    pause();
+    if (!isVisible) return;
+    timer = setInterval(() => render(index + 1), 5500);
+  };
   dots.innerHTML = slides.map((_, dotIndex) => `<button class="dot${dotIndex === 0 ? ' active' : ''}" type="button" aria-label="Go to project ${dotIndex + 1}" aria-current="${dotIndex === 0}"></button>`).join('');
   dots.querySelectorAll('button').forEach((dot, dotIndex) => dot.addEventListener('click', () => { render(dotIndex); restart(); }));
   document.querySelector('#prev')?.addEventListener('click', () => { render(index - 1); restart(); });
   document.querySelector('#next')?.addEventListener('click', () => { render(index + 1); restart(); });
   render(0);
-  restart();
+  if ('IntersectionObserver' in window) {
+    visibilityObserver = new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting;
+      if (isVisible) restart(); else pause();
+    }, { threshold: 0.15 });
+    visibilityObserver.observe(carousel);
+  } else {
+    // Without a visibility API, keep manual navigation available but do not auto-rotate.
+    isVisible = false;
+  }
 }
 
 createProjectCarousel();
@@ -139,11 +175,4 @@ document.querySelector('#menuToggle')?.addEventListener('click', () => {
 const siteLanguageToggle = document.querySelector('#languageToggle');
 siteLanguageToggle?.addEventListener('click', () => {
   siteLanguageToggle.textContent = siteLanguageToggle.textContent === 'UA' ? 'EN' : 'UA';
-});
-
-document.querySelector('#quoteForm')?.addEventListener('submit', (event) => {
-  event.preventDefault();
-  const note = document.querySelector('#formNote');
-  if (note) note.textContent = 'Thank you — this demo inquiry is ready for the owner workflow.';
-  event.target.reset();
 });
