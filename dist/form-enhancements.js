@@ -57,6 +57,21 @@
     }
   };
 
+  choices.es = {
+    ...choices.en,
+    required: 'Completa este campo.', email: 'Introduce un correo electrónico válido.', phone: 'Introduce un número de teléfono válido.', select: 'Selecciona una opción.', number: 'Usa solo dígitos.', url: 'Introduce una URL válida.', sent: 'Gracias — tu consulta está lista para ser revisada.', sending: 'Enviando tu consulta…', processingTitle: 'Enviando tu consulta', processingMessage: 'Espera mientras enviamos tus datos a DreamDecor.', sendError: 'No hemos podido enviar tu consulta. Inténtalo de nuevo o escríbenos directamente.', notConfigured: 'El envío de consultas aún no está configurado. Escríbenos directamente por correo.', tooLarge: 'Mantén todos los archivos subidos por debajo de 8 MB en total.', successEyebrow: 'Consulta recibida', successTitle: 'Tu consulta se ha enviado correctamente.', successMessage: 'Gracias. DreamDecor revisará tus datos y se pondrá en contacto contigo pronto.', button: 'Enviar consulta',
+    fields: { name: 'Tu nombre', email: 'Correo electrónico', type: '¿Qué estás organizando?', message: 'Algunos detalles', photos: 'Archivos de inspiración', phone: 'Número de teléfono', contact_method: 'Forma de contacto preferida', language: 'Idioma preferido', date: 'Fecha del evento', time: 'Hora de inicio', venue: 'Nombre o dirección del lugar', guests: 'Número aproximado de invitados', tables: 'Número de mesas', budget: 'Presupuesto estimado', links: 'Enlaces de Pinterest, Instagram u otras inspiraciones', source: '¿Cómo nos conociste?' },
+    placeholders: { phone: '708-927-1517', message: 'Fecha, ambiente, número de invitados…', date: 'Selecciona la fecha', time: 'Selecciona la hora', venue: 'Dirección dentro del área de Chicago', links: 'https://…' },
+    types: ['Selecciona una opción', ...window.DREAMDECOR_TRANSLATIONS.es.types], contact: ['Selecciona tu forma de contacto', 'Mensaje', 'Llamada telefónica', 'Correo electrónico'], languages: ['Selecciona tu idioma', 'Español', 'Inglés', 'Ucraniano', 'Otro idioma'], sources: ['Selecciona una opción', ...window.DREAMDECOR_TRANSLATIONS.es.sources], budgets: ['Selecciona tu presupuesto', ...window.DREAMDECOR_TRANSLATIONS.es.budgets.slice(1)], setting: 'Lugar del evento', decor: 'Intereses de decoración'
+  };
+  choices.pl = {
+    ...choices.en,
+    required: 'Wypełnij to pole.', email: 'Wpisz poprawny adres e-mail.', phone: 'Wpisz poprawny numer telefonu.', select: 'Wybierz opcję.', number: 'Używaj tylko cyfr.', url: 'Wpisz poprawny adres URL.', sent: 'Dziękujemy — Twoje zapytanie jest gotowe do obsługi.', sending: 'Wysyłamy Twoje zapytanie…', processingTitle: 'Wysyłamy Twoje zapytanie', processingMessage: 'Poczekaj, aż wyślemy Twoje dane do DreamDecor.', sendError: 'Nie udało się wysłać zapytania. Spróbuj ponownie lub napisz do nas bezpośrednio.', notConfigured: 'Wysyłanie zapytań nie jest jeszcze skonfigurowane. Napisz do nas bezpośrednio.', tooLarge: 'Łączny rozmiar przesłanych plików nie może przekraczać 8 MB.', successEyebrow: 'Zapytanie otrzymane', successTitle: 'Twoje zapytanie zostało pomyślnie wysłane.', successMessage: 'Dziękujemy. DreamDecor przejrzy Twoje dane i wkrótce się z Tobą skontaktuje.', button: 'Wyślij zapytanie',
+    fields: { name: 'Imię i nazwisko', email: 'Adres e-mail', type: 'Co planujesz?', message: 'Kilka szczegółów', photos: 'Pliki inspiracji', phone: 'Numer telefonu', contact_method: 'Preferowana forma kontaktu', language: 'Preferowany język', date: 'Data wydarzenia', time: 'Godzina rozpoczęcia', venue: 'Nazwa lub adres miejsca', guests: 'Przybliżona liczba gości', tables: 'Liczba stołów', budget: 'Szacowany budżet dekoracji', links: 'Linki do Pinteresta, Instagrama lub inspiracji', source: 'Jak nas znalazłaś/znalazłeś?' },
+    placeholders: { phone: '708-927-1517', message: 'Data, nastrój, liczba gości…', date: 'Wybierz datę', time: 'Wybierz godzinę', venue: 'Adres w okolicach Chicago', links: 'https://…' },
+    types: ['Wybierz opcję', ...window.DREAMDECOR_TRANSLATIONS.pl.types], contact: ['Wybierz formę kontaktu', 'Wiadomość', 'Telefon', 'E-mail'], languages: ['Wybierz język', 'Polski', 'Angielski', 'Ukraiński', 'Inny język'], sources: ['Wybierz opcję', ...window.DREAMDECOR_TRANSLATIONS.pl.sources], budgets: ['Wybierz budżet', ...window.DREAMDECOR_TRANSLATIONS.pl.budgets.slice(1)], setting: 'Miejsce wydarzenia', decor: 'Zakres dekoracji'
+  };
+
   const setOptions = (name, values) => {
     const select = form.elements[name];
     if (!select) return;
@@ -83,7 +98,7 @@
   };
 
   const setup = () => {
-    const lang = document.documentElement.lang === 'uk' ? 'uk' : 'en';
+    const lang = choices[document.documentElement.lang] ? document.documentElement.lang : 'en';
     const t = choices[lang];
     Object.entries(t.fields).forEach(([name, text]) => {
       const field = form.elements[name];
@@ -161,6 +176,16 @@
   const successClose = document.querySelector('#inquirySuccessClose');
   const openSuccessModal = () => {
     if (!successModal) return;
+    const t = getLanguage();
+    const eyebrow = successModal.querySelector('.eyebrow');
+    const title = successModal.querySelector('#inquirySuccessTitle');
+    const message = successModal.querySelector('p:not(.eyebrow)');
+    if (eyebrow && t.successEyebrow) eyebrow.textContent = t.successEyebrow;
+    if (title && t.successTitle) title.textContent = t.successTitle;
+    if (message && t.successMessage) message.textContent = t.successMessage;
+    const closeLabel = successModal.querySelector('#inquirySuccessClose');
+    if (closeLabel && document.documentElement.lang === 'es') closeLabel.textContent = 'Cerrar';
+    if (closeLabel && document.documentElement.lang === 'pl') closeLabel.textContent = 'Zamknij';
     successModal.hidden = false;
     successClose?.focus();
   };
@@ -186,7 +211,7 @@
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && successModal && !successModal.hidden) closeSuccessModal(); });
   form.noValidate = true;
 
-  const getLanguage = () => choices[document.documentElement.lang === 'uk' ? 'uk' : 'en'];
+  const getLanguage = () => choices[document.documentElement.lang] || choices.en;
   const getErrorElement = (field) => {
     const target = field.closest('fieldset') || field.closest('label') || field.parentElement;
     if (!target) return null;
@@ -263,10 +288,10 @@
     event.preventDefault();
     const invalid = validateAll();
     if (invalid.length) { form.classList.add('has-validation-error'); invalid[0].focus(); return; }
-    const t = choices[document.documentElement.lang === 'uk' ? 'uk' : 'en'];
+    const t = choices[document.documentElement.lang] || choices.en;
     const button = form.querySelector('button[type="submit"]');
     if (!inquiryEndpoint) {
-      if (note) note.textContent = 'Inquiry delivery is not configured yet. Please email us directly.';
+      if (note) note.textContent = t.notConfigured || 'Inquiry delivery is not configured yet. Please email us directly.';
       return;
     }
     if (button) button.disabled = true;
@@ -291,15 +316,17 @@
     } catch (error) {
       closeProcessingModal();
       if (note) note.textContent = error.message === 'uploads-too-large'
-        ? 'Please keep all uploaded files under 8 MB total.'
+        ? (t.tooLarge || 'Please keep all uploaded files under 8 MB total.')
         : t.sendError;
     } finally {
       closeProcessingModal();
       if (button) button.disabled = false;
     }
   });
-  document.querySelector('#languageToggle')?.addEventListener('click', () => requestAnimationFrame(() => {
+  const refreshLocalizedForm = () => requestAnimationFrame(() => {
     setup();
     form.querySelectorAll('[aria-invalid="true"]').forEach((field) => validateField(field, true));
-  }));
+  });
+  document.querySelector('#languageToggle')?.addEventListener('click', refreshLocalizedForm);
+  document.querySelector('#languageSelect')?.addEventListener('change', refreshLocalizedForm);
 })();
