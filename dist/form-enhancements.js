@@ -16,6 +16,8 @@
       url: 'Please enter a valid URL.',
       sent: 'Thank you — your inquiry is ready for the owner workflow.',
       sending: 'Sending your inquiry…',
+      processingTitle: 'Sending your inquiry',
+      processingMessage: 'Please wait while we send your details to DreamDecor.',
       sendError: 'We could not send your inquiry. Please try again or email us directly.',
       button: 'Send inquiry',
       fields: {
@@ -38,6 +40,8 @@
       url: 'Вкажіть коректне посилання.',
       sent: 'Дякуємо — ваша заявка готова для опрацювання власницею.',
       sending: 'Надсилаємо вашу заявку…',
+      processingTitle: 'Надсилаємо вашу заявку',
+      processingMessage: 'Будь ласка, зачекайте, поки ми надішлемо ваші дані DreamDecor.',
       sendError: 'Не вдалося надіслати заявку. Спробуйте ще раз або напишіть нам на email.',
       button: 'Надіслати заявку',
       fields: {
@@ -150,6 +154,9 @@
   }
   const venue = form.elements.venue;
   const note = document.querySelector('#formNote');
+  const processingModal = document.querySelector('#inquiryProcessing');
+  const processingTitle = document.querySelector('#inquiryProcessingTitle');
+  const processingMessage = document.querySelector('#inquiryProcessingMessage');
   const successModal = document.querySelector('#inquirySuccess');
   const successClose = document.querySelector('#inquirySuccessClose');
   const openSuccessModal = () => {
@@ -161,6 +168,18 @@
     if (!successModal) return;
     successModal.hidden = true;
     form.querySelector('button[type="submit"]')?.focus();
+  };
+  const openProcessingModal = (t) => {
+    if (!processingModal) return;
+    if (processingTitle) processingTitle.textContent = t.processingTitle;
+    if (processingMessage) processingMessage.textContent = t.processingMessage;
+    processingModal.hidden = false;
+    form.setAttribute('aria-busy', 'true');
+  };
+  const closeProcessingModal = () => {
+    if (!processingModal) return;
+    processingModal.hidden = true;
+    form.removeAttribute('aria-busy');
   };
   successClose?.addEventListener('click', closeSuccessModal);
   successModal?.addEventListener('click', (event) => { if (event.target === successModal) closeSuccessModal(); });
@@ -252,6 +271,7 @@
     }
     if (button) button.disabled = true;
     if (note) note.textContent = t.sending;
+    openProcessingModal(t);
     try {
       const payload = await getPayload();
       await fetch(inquiryEndpoint, {
@@ -269,10 +289,12 @@
         budget.dataset.userSelected = 'false';
       }
     } catch (error) {
+      closeProcessingModal();
       if (note) note.textContent = error.message === 'uploads-too-large'
         ? 'Please keep all uploaded files under 8 MB total.'
         : t.sendError;
     } finally {
+      closeProcessingModal();
       if (button) button.disabled = false;
     }
   });

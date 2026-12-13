@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="styles.css?rev=20261213" />
     <link rel="stylesheet" href="overrides.css" />
     <link rel="stylesheet" href="founder.css" />
-    <link rel="stylesheet" href="form-ui.css?rev=20261213-2" />
+    <link rel="stylesheet" href="form-ui.css?rev=20261213-3" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/timepicker-ui@4.8.0/dist/css/main.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.12.3/build/css/intlTelInput.css" />
@@ -107,6 +107,14 @@
         <form class="quote-form" id="quoteForm"><label><span data-i18n="formName">Your name</span><input required name="name" placeholder="Jane Smith" /></label><label><span data-i18n="formEmail">Email address</span><input required type="email" name="email" placeholder="jane@email.com" /></label><label><span data-i18n="formType">What are you planning?</span><select name="type"><option>Weddings · Весілля</option><option>Bridal Showers · Передвесільні вечірки</option><option>Wedding Ceremonies · Весільні церемонії</option><option>Church Wedding Decor · Весільне оформлення церков</option><option>Anniversaries · Річниці</option><option>Birthday Parties · Дні народження</option><option>Baptisms &amp; Christenings · Хрестини</option><option>First Communions · Перше причастя</option><option>Baby Showers · Свята майбутніх мам</option><option>Gender Reveal Parties · Вечірки з розкриття статі дитини</option><option>Graduation Parties · Випускні</option><option>Corporate Events · Корпоративні заходи</option><option>Private Celebrations · Приватні святкування</option><option>Other Special Occasions · Інші особливі події</option></select></label><label><span data-i18n="formMessage">A few details</span><textarea name="message" rows="3" placeholder="Date, feeling, guest count…"></textarea></label><label class="file-field"><span data-i18n="formPhotos">Inspiration photos</span><input id="photoInput" type="file" name="photos" accept="image/*,video/*" multiple /><small data-i18n="formPhotosHint">Add photos or short videos of the decor you love.</small><strong id="fileNote"></strong></label><button class="button button-dark" type="submit" data-i18n="formButton">Send inquiry</button><p class="form-note" id="formNote" role="status"></p></form>
       </section>
     </main>
+
+    <div class="inquiry-processing-modal" id="inquiryProcessing" hidden>
+      <div class="inquiry-processing-dialog" role="dialog" aria-modal="true" aria-labelledby="inquiryProcessingTitle" aria-describedby="inquiryProcessingMessage">
+        <span class="inquiry-spinner" aria-hidden="true"></span>
+        <h2 id="inquiryProcessingTitle">Sending your inquiry</h2>
+        <p id="inquiryProcessingMessage">Please wait while we send your details to DreamDecor.</p>
+      </div>
+    </div>
 
     <div class="success-modal" id="inquirySuccess" hidden>
       <div class="success-dialog" role="dialog" aria-modal="true" aria-labelledby="inquirySuccessTitle">
