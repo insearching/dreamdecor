@@ -31,7 +31,8 @@ function createImageCarousel(root, images, label) {
     track.querySelectorAll('.image-carousel-card').forEach((card, imageIndex) => {
       const distance = ((imageIndex - index + images.length + midpoint) % images.length) - midpoint;
       const position = distance === 0 ? 'active' : distance === -1 ? 'previous' : distance === 1 ? 'next' : distance === -2 ? 'far-previous' : distance === 2 ? 'far-next' : 'is-hidden';
-      card.className = `image-carousel-card ${position}`;
+      const state = card.classList.contains('is-loaded') ? ' is-loaded' : card.classList.contains('is-error') ? ' is-error' : '';
+      card.className = `image-carousel-card ${position}${state}`;
     });
     root.classList.remove('is-changing');
     requestAnimationFrame(() => root.classList.add('is-changing'));
@@ -39,7 +40,15 @@ function createImageCarousel(root, images, label) {
   };
   const buildCards = () => {
   const folder = label === 'Events' ? 'events' : label === 'Details' ? 'details' : 'reviews';
-    track.innerHTML = images.map((image, imageIndex) => `<button class="image-carousel-card" type="button" data-index="${imageIndex}" aria-label="${label} ${imageIndex + 1} of ${images.length}"><img src="assets/${folder}/${image}" alt="" decoding="async" loading="lazy" /></button>`).join('');
+    const placeholderFor = (image) => `assets/lqip/${folder}/${image.replace(/\.[^.]+$/, '.webp')}`;
+    track.innerHTML = images.map((image, imageIndex) => `<button class="image-carousel-card" type="button" data-index="${imageIndex}" aria-label="${label} ${imageIndex + 1} of ${images.length}"><span class="image-lqip" aria-hidden="true" style="background-image:url('${placeholderFor(image)}')"></span><img src="assets/${folder}/${image}" alt="" decoding="async" loading="${imageIndex === 0 ? 'eager' : 'lazy'}" fetchpriority="${imageIndex === 0 ? 'high' : 'auto'}" /></button>`).join('');
+    track.querySelectorAll('img').forEach((image) => {
+      const card = image.closest('.image-carousel-card');
+      const markLoaded = () => card.classList.add('is-loaded');
+      image.addEventListener('load', markLoaded, { once: true });
+      image.addEventListener('error', () => card.classList.add('is-error'), { once: true });
+      if (image.complete && image.naturalWidth) markLoaded();
+    });
     track.querySelectorAll('.image-carousel-card').forEach((card) => card.addEventListener('click', () => { goTo(Number(card.dataset.index)); restart(); }));
   };
   const pause = () => { clearInterval(timer); timer = undefined; };
@@ -143,6 +152,18 @@ function createProjectCarousel() {
 }
 
 createProjectCarousel();
+
+function setupHeroLqip() {
+  const hero = document.querySelector('.hero-image');
+  if (!hero) return;
+  const image = new Image();
+  image.decoding = 'async';
+  image.addEventListener('load', () => hero.classList.add('is-loaded'), { once: true });
+  image.src = 'assets/header-detail.jpg';
+  if (image.complete && image.naturalWidth) hero.classList.add('is-loaded');
+}
+
+setupHeroLqip();
 
 function setupScrollReveals() {
   const selectors = ['.section-heading', '.story-long-grid > div', '.service-card', '.event-showcase', '.create-intro > *', '.create-grid', '.closing-note', '.project-meta', '.review-carousel', '.process-grid > div', '.process-note', '.contact-copy', '.quote-form', '.site-footer > *'];
