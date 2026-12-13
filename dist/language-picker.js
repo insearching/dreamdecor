@@ -6,6 +6,11 @@
   const current = document.querySelector('#languageCurrent');
   if (!picker || !trigger || !menu || !select || !current) return;
 
+  const storedLanguage = localStorage.getItem('dreamdecor-language');
+  if (storedLanguage && select.querySelector(`option[value="${storedLanguage}"]`)) {
+    select.value = storedLanguage;
+  }
+
   const close = (restoreFocus = false) => {
     menu.hidden = true;
     trigger.setAttribute('aria-expanded', 'false');
