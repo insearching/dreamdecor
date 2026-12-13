@@ -7,6 +7,8 @@ html,body{max-width:100%;overflow-x:hidden}body{font-family:'Montserrat',sans-se
 body *{font-family:'Montserrat',sans-serif!important}body h1 em,body h2 em,body .signature,body .closing-note{font-family:'Pacifico',cursive!important}
 .hero-image{background-image:url('assets/header-detail.jpg')}
 .nav-cta{background:var(--ink);border:1px solid var(--ink);color:var(--cream);padding:.8rem 1rem;opacity:1!important}
+.site-header{background:#fff}
+@media(max-width:800px){.site-header .nav-links{background:#fff}}
 .reviews .review-carousel{margin-inline:auto;width:min(94vw,1280px)}
 .reviews .image-carousel-track{width:min(86vw,1100px)}
 .hero-copy.reveal{animation:hero-fade-in 1.15s ease both}

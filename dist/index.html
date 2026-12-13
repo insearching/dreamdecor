@@ -8,10 +8,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?rev=20261213" />
     <link rel="stylesheet" href="overrides.css" />
     <link rel="stylesheet" href="founder.css" />
-    <link rel="stylesheet" href="form-ui.css" />
+    <link rel="stylesheet" href="form-ui.css?rev=20261213-2" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/timepicker-ui@4.8.0/dist/css/main.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.12.3/build/css/intlTelInput.css" />
   </head>
   <body>
     <header class="site-header">
@@ -105,10 +108,21 @@
       </section>
     </main>
 
+    <div class="success-modal" id="inquirySuccess" hidden>
+      <div class="success-dialog" role="dialog" aria-modal="true" aria-labelledby="inquirySuccessTitle">
+        <p class="eyebrow">Inquiry received</p>
+        <h2 id="inquirySuccessTitle">Your inquiry was submitted successfully.</h2>
+        <p>Thank you. DreamDecor will review your details and get back to you soon.</p>
+        <button class="button button-dark" type="button" id="inquirySuccessClose">Close</button>
+      </div>
+    </div>
+
     <footer class="site-footer"><a class="wordmark" href="#top">Dream<span>Decor</span><small>by Uliana</small></a><p>Thoughtful decor for memorable gatherings.</p><div class="footer-links"><a href="mailto:dreamdecorbyuliana@gmail.com">Email</a><a href="tel:+17089271517">Call</a><a href="#contact">Chicago, IL</a><a href="#top">Back to top ↑</a></div></footer>
     <script src="app.js"></script>
     <script src="enhancements.js"></script>
     <script src="content-enhancements.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.12.3/build/js/intlTelInput.min.js"></script>
+    <script src="phone-input.js"></script>
     <script src="form-ui.js"></script>
     <script src="mobile-file-mode.js"></script>
     <script src="localization.js"></script>
@@ -116,6 +130,9 @@
     <script src="locale-cleanup.js"></script>
     <script src="a11y-locale.js"></script>
     <script src="site-fixes.js"></script>
-    <script src="form-enhancements.js"></script>
+    <script>window.DREAMDECOR_INQUIRY_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyrNU9xGvFV7NE7rRlpIIkXyzzpqJFHt4BACWNe_vnDEvr6voqJSzaWqcZEX81L66hd/exec';</script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/timepicker-ui@4.8.0/dist/index.umd.js"></script>
+    <script src="form-enhancements.js?rev=20261213-2"></script>
   </body>
 </html>

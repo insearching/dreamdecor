@@ -2,45 +2,53 @@
   const form = document.querySelector('#quoteForm');
   if (!form) return;
 
+  // Set this to the deployed Google Apps Script web-app URL before publishing.
+  const inquiryEndpoint = window.DREAMDECOR_INQUIRY_ENDPOINT || '';
+  const maxUploadBytes = 8 * 1024 * 1024;
+
   const choices = {
     en: {
       required: 'Please complete this field.',
       email: 'Please enter a valid email address.',
-      phone: 'Please enter a valid phone number with country code.',
+      phone: 'Please enter a valid phone number.',
       select: 'Please select an option.',
       number: 'Please use digits only.',
       url: 'Please enter a valid URL.',
       sent: 'Thank you — your inquiry is ready for the owner workflow.',
+      sending: 'Sending your inquiry…',
+      sendError: 'We could not send your inquiry. Please try again or email us directly.',
       button: 'Send inquiry',
       fields: {
         name: 'Your name', email: 'Email address', type: 'What are you planning?', message: 'A few details', photos: 'Inspiration files', phone: 'Phone number', contact_method: 'Preferred contact method', language: 'Preferred language', date: 'Event date', time: 'Event start time', venue: 'Venue name or address', guests: 'Estimated guests', tables: 'Number of tables', budget: 'Estimated decor budget', links: 'Pinterest, Instagram, or other inspiration links', source: 'How did you hear about us?'
       },
-      placeholders: { phone: '+1 708 927 1517', venue: 'Enter N/A if undecided', guests: 'Optional', tables: 'Optional', links: 'https://…' },
+      placeholders: { phone: '708-927-1517', venue: 'Address within Chicago area', links: 'https://…' },
       types: ['Please select option', 'Weddings', 'Bridal showers', 'Wedding ceremonies', 'Church wedding decor', 'Anniversaries', 'Birthday parties', 'Baptisms & christenings', 'First communions', 'Baby showers', 'Gender reveal parties', 'Graduation parties', 'Corporate events', 'Proposals', 'Private celebrations', 'Other special occasions'],
       contact: ['Please select your contact method', 'Text message', 'Phone call', 'Email'],
       languages: ['Please select your language', 'English', 'Ukrainian', 'Other language'],
       sources: ['Please select your option', 'Instagram', 'Facebook', 'Google', 'TikTok', 'Recommendation / referral', 'Returning client', 'Other'],
-      budgets: ['Not sure yet', '$500–$999', '$1,000–$1,499', '$1,500–$2,499', '$2,500–$4,999', '$5,000–$9,999', '$10,000+', 'Flexible — open to suggestions'],
+      budgets: ['Please select your budget', '$500–$999', '$1,000–$1,499', '$1,500–$2,499', '$2,500–$4,999', '$5,000–$9,999', '$10,000+', 'Flexible — open to suggestions'],
       setting: 'Event setting', decor: 'Decor interests'
     },
     uk: {
       required: 'Будь ласка, заповніть це поле.',
       email: 'Вкажіть коректну електронну адресу.',
-      phone: 'Вкажіть коректний номер телефону з кодом країни.',
+      phone: 'Вкажіть коректний номер телефону.',
       select: 'Будь ласка, виберіть варіант.',
       number: 'Використовуйте лише цифри.',
       url: 'Вкажіть коректне посилання.',
       sent: 'Дякуємо — ваша заявка готова для опрацювання власницею.',
+      sending: 'Надсилаємо вашу заявку…',
+      sendError: 'Не вдалося надіслати заявку. Спробуйте ще раз або напишіть нам на email.',
       button: 'Надіслати заявку',
       fields: {
         name: 'Ваше ім’я', email: 'Електронна пошта', type: 'Що ви плануєте?', message: 'Кілька деталей', photos: 'Файли для натхнення', phone: 'Номер телефону', contact_method: 'Бажаний спосіб зв’язку', language: 'Бажана мова', date: 'Дата події', time: 'Час початку', venue: 'Місце або адреса', guests: 'Орієнтовна кількість гостей', tables: 'Кількість столів', budget: 'Орієнтовний бюджет декору', links: 'Посилання на Pinterest, Instagram або інші джерела', source: 'Як ви про нас дізналися?'
       },
-      placeholders: { phone: '+1 708 927 1517', venue: 'Вкажіть N/A, якщо ще не вирішено', guests: 'Необов’язково', tables: 'Необов’язково', links: 'https://…' },
+      placeholders: { phone: '708-927-1517', venue: 'Адреса в межах Чикаго', links: 'https://…' },
       types: ['Будь ласка, виберіть варіант', 'Весілля', 'Передвесільна вечірка', 'Весільна церемонія', 'Оформлення церкви', 'Річниця', 'День народження', 'Хрестини', 'Перше причастя', 'Свято майбутньої мами', 'Вечірка з розкриття статі дитини', 'Випускний', 'Корпоративна подія', 'Пропозиція руки й серця', 'Приватне святкування', 'Інша особлива подія'],
       contact: ['Будь ласка, виберіть спосіб зв’язку', 'Повідомлення', 'Телефонний дзвінок', 'Електронна пошта'],
       languages: ['Будь ласка, виберіть мову', 'Англійська', 'Українська', 'Інша мова'],
       sources: ['Будь ласка, виберіть варіант', 'Instagram', 'Facebook', 'Google', 'TikTok', 'Рекомендація', 'Постійний клієнт', 'Інше'],
-      budgets: ['Ще не вирішено', '$500–$999', '$1,000–$1,499', '$1,500–$2,499', '$2,500–$4,999', '$5,000–$9,999', '$10,000+', 'Гнучкий бюджет — відкриті до пропозицій'],
+      budgets: ['Будь ласка, виберіть бюджет', '$500–$999', '$1,000–$1,499', '$1,500–$2,499', '$2,500–$4,999', '$5,000–$9,999', '$10,000+', 'Гнучкий бюджет — відкриті до пропозицій'],
       setting: 'Формат події', decor: 'Який декор вас цікавить'
     }
   };
@@ -92,7 +100,7 @@
     const button = form.querySelector('button[type="submit"]');
     if (button) button.textContent = t.button;
     form.querySelectorAll('label').forEach((label) => label.classList.remove('has-required'));
-    ['name', 'email', 'type', 'phone', 'contact_method', 'language', 'date', 'time', 'source'].forEach((name) => {
+    ['name', 'email', 'type', 'phone', 'contact_method', 'language', 'date', 'time', 'venue', 'guests', 'tables', 'budget', 'source'].forEach((name) => {
       const field = form.elements[name];
       if (field) { field.required = true; field.closest('label')?.classList.add('has-required'); addRequiredMarker(field.closest('label')); }
     });
@@ -108,12 +116,55 @@
   form.querySelectorAll('select').forEach((select) => select.addEventListener('change', () => { select.dataset.userSelected = 'true'; }));
   const phone = form.elements.phone;
   const numeric = [form.elements.guests, form.elements.tables];
-  if (phone) { phone.type = 'tel'; phone.inputMode = 'tel'; phone.pattern = '^\\+?[1-9]\\d{7,14}$'; phone.addEventListener('input', () => { phone.value = phone.value.replace(/[^+\d\s().-]/g, ''); }); }
-  numeric.forEach((field) => { if (field) { field.type = 'text'; field.inputMode = 'numeric'; field.pattern = '\\d*'; field.addEventListener('input', () => { field.value = field.value.replace(/\\D/g, ''); }); } });
-  ['date', 'time'].forEach((name) => { const field = form.elements[name]; if (field) { field.readOnly = true; field.addEventListener('click', () => field.showPicker?.()); field.addEventListener('keydown', (event) => { if (event.key !== 'Tab') { event.preventDefault(); field.showPicker?.(); } }); } });
+  if (phone) { phone.type = 'tel'; phone.inputMode = 'tel'; if (!window.dreamDecorPhone) { phone.pattern = '^\\+?[1-9]\\d{7,14}$'; phone.addEventListener('input', () => { phone.value = phone.value.replace(/[^+\d\s().-]/g, ''); }); } }
+  numeric.forEach((field) => { if (field) { field.type = 'text'; field.inputMode = 'numeric'; field.pattern = '\\d*'; field.addEventListener('input', () => { field.value = field.value.replace(/\D/g, ''); }); } });
+  const dateField = form.elements.date;
+  if (dateField && typeof flatpickr === 'function') {
+    flatpickr(dateField, {
+      altInput: true,
+      altFormat: 'F j, Y',
+      dateFormat: 'Y-m-d',
+      disableMobile: true,
+      minDate: 'today',
+      locale: { firstDayOfWeek: 1 },
+      onChange: () => dateField.dispatchEvent(new Event('change', { bubbles: true }))
+    });
+  }
+  const timeField = form.elements.time;
+  if (timeField && window.TimepickerUI) {
+    timeField.type = 'text';
+    timeField.inputMode = 'none';
+    timeField.autocomplete = 'off';
+    timeField.placeholder = timeField.placeholder || 'Select time';
+    const timePicker = new window.TimepickerUI(timeField, {
+      clock: { type: '12h' },
+      ui: { theme: 'basic', animation: true, backdrop: true, clearButton: true },
+      behavior: { returnFocus: true },
+      callbacks: {
+        onConfirm: () => timeField.dispatchEvent(new Event('change', { bubbles: true })),
+        onClear: () => timeField.dispatchEvent(new Event('change', { bubbles: true }))
+      }
+    });
+    timePicker.create();
+    timeField.dataset.timepicker = 'timepicker-ui';
+  }
   const venue = form.elements.venue;
-  if (venue) { venue.setAttribute('list', 'addressSuggestions'); const list = document.createElement('datalist'); list.id = 'addressSuggestions'; ['Chicago, IL', 'Chicago, IL 60618', 'Lincoln Park, Chicago, IL', 'West Loop, Chicago, IL'].forEach((item) => list.insertAdjacentHTML('beforeend', `<option value="${item}">`)); venue.after(list); }
   const note = document.querySelector('#formNote');
+  const successModal = document.querySelector('#inquirySuccess');
+  const successClose = document.querySelector('#inquirySuccessClose');
+  const openSuccessModal = () => {
+    if (!successModal) return;
+    successModal.hidden = false;
+    successClose?.focus();
+  };
+  const closeSuccessModal = () => {
+    if (!successModal) return;
+    successModal.hidden = true;
+    form.querySelector('button[type="submit"]')?.focus();
+  };
+  successClose?.addEventListener('click', closeSuccessModal);
+  successModal?.addEventListener('click', (event) => { if (event.target === successModal) closeSuccessModal(); });
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && successModal && !successModal.hidden) closeSuccessModal(); });
   form.noValidate = true;
 
   const getLanguage = () => choices[document.documentElement.lang === 'uk' ? 'uk' : 'en'];
@@ -130,6 +181,7 @@
     return error;
   };
   const getErrorMessage = (field, t) => {
+    if (field.name === 'phone' && !field.validity.valid) return t.phone;
     if (field.validity.valueMissing) return field.tagName === 'SELECT' || field.name === 'setting' ? t.select : t.required;
     if (field.validity.typeMismatch) return field.type === 'email' ? t.email : t.url;
     if (field.validity.patternMismatch) return field.name === 'phone' ? t.phone : t.number;
@@ -159,17 +211,70 @@
     fields.forEach((field) => { if (!validateField(field, true)) invalid.push(field); });
     return invalid;
   };
+
+  const readFile = (file) => new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve({ name: file.name, type: file.type, size: file.size, data: String(reader.result).split(',')[1] || '' });
+    reader.onerror = () => reject(reader.error || new Error('Unable to read file'));
+    reader.readAsDataURL(file);
+  });
+
+  const getPayload = async () => {
+    const values = {};
+    [...form.elements].forEach((field) => {
+      if (!field.name || field.type === 'file') return;
+      if (field.type === 'checkbox') {
+        if (!values[field.name]) values[field.name] = [];
+        if (field.checked) values[field.name].push(field.value);
+      } else if (field.type !== 'radio' || field.checked) {
+        values[field.name] = field.value;
+      }
+    });
+    const files = [...(form.elements.photos?.files || [])];
+    const uploadBytes = files.reduce((total, file) => total + file.size, 0);
+    if (uploadBytes > maxUploadBytes) throw new Error('uploads-too-large');
+    return { submittedAt: new Date().toISOString(), ...values, files: await Promise.all(files.map(readFile)) };
+  };
   [...form.elements].forEach((field) => {
     if (!field.willValidate) return;
     field.addEventListener('input', () => validateField(field, true));
     field.addEventListener('change', () => validateField(field, true));
   });
-  form.addEventListener('submit', (event) => {
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const invalid = validateAll();
     if (invalid.length) { form.classList.add('has-validation-error'); invalid[0].focus(); return; }
-    if (note) note.textContent = choices[document.documentElement.lang === 'uk' ? 'uk' : 'en'].sent;
-    form.reset();
+    const t = choices[document.documentElement.lang === 'uk' ? 'uk' : 'en'];
+    const button = form.querySelector('button[type="submit"]');
+    if (!inquiryEndpoint) {
+      if (note) note.textContent = 'Inquiry delivery is not configured yet. Please email us directly.';
+      return;
+    }
+    if (button) button.disabled = true;
+    if (note) note.textContent = t.sending;
+    try {
+      const payload = await getPayload();
+      await fetch(inquiryEndpoint, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+      });
+      if (note) note.textContent = t.sent;
+      form.reset();
+      openSuccessModal();
+      const budget = form.elements.budget;
+      if (budget) {
+        budget.value = '';
+        budget.dataset.userSelected = 'false';
+      }
+    } catch (error) {
+      if (note) note.textContent = error.message === 'uploads-too-large'
+        ? 'Please keep all uploaded files under 8 MB total.'
+        : t.sendError;
+    } finally {
+      if (button) button.disabled = false;
+    }
   });
   document.querySelector('#languageToggle')?.addEventListener('click', () => requestAnimationFrame(() => {
     setup();
