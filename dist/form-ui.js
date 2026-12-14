@@ -39,7 +39,13 @@
     }
     files.forEach((file, index) => {
       const item = document.createElement('span');
-      item.append(document.createTextNode(file.name));
+      item.className = 'upload-file-item';
+      const filename = document.createElement('span');
+      filename.className = 'upload-file-name';
+      filename.textContent = file.name;
+      filename.title = file.name;
+      filename.setAttribute('aria-label', file.name);
+      item.append(filename);
       const remove = document.createElement('button');
       remove.type = 'button';
       remove.setAttribute('aria-label', `Remove ${file.name}`);
