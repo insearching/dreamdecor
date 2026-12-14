@@ -9,15 +9,15 @@ window.DREAMDECOR_TRANSLATIONS.en = {
     "Start a project"
   ],
   "hero": [
-    "Chicago · gatherings with feeling",
-    "Rooms that feel<br><em>like you.</em>",
-    "DreamDecor by Uliana creates warm, expressive spaces for the moments you want to remember.",
+    "Chicago · events with feeling",
+    "Dream Decor <em>by Uliana</em>",
+    "Welcome to a world where every dream deserves beautiful decor.",
     "Tell us your dream"
   ],
   "intro": [
     "The DreamDecor approach",
     "A little wonder,<br><em>beautifully held.</em>",
-    "From first sketch to final candle, we design gatherings that feel effortless, personal, and unmistakably yours.",
+    "From first sketch to final candle, we design events that feel effortless, personal, and unmistakably yours.",
     "We believe the best decor does more than look beautiful. It gives people a reason to linger."
   ],
   "story": {
@@ -77,7 +77,7 @@ window.DREAMDECOR_TRANSLATIONS.en = {
   },
   "work": {
     "eyebrow": "Selected work",
-    "title": "Made for the<br><em>in-between moments.</em>",
+    "title": "Every celebration<br><em>tells a story.</em>",
     "projects": [
       [
         "Golden hour dinner",
@@ -89,13 +89,13 @@ window.DREAMDECOR_TRANSLATIONS.en = {
       ],
       [
         "Sunday in bloom",
-        "Ravenswood · brand gathering"
+        "Ravenswood · brand event"
       ]
     ]
   },
   "reviews": {
     "eyebrow": "Kind words",
-    "title": "Stories from<br><em>our clients.</em>",
+    "title": "What our<br><em>clients say</em>",
     "items": [
       [
         "“A beautiful, thoughtful experience from the first conversation to the final detail.”",
@@ -136,8 +136,8 @@ window.DREAMDECOR_TRANSLATIONS.en = {
   },
   "contact": {
     "eyebrow": "Have something in mind?",
-    "title": "Let’s make room<br><em>for wonder.</em>",
-    "text": "Tell us a little about your gathering and we’ll be in touch with the next thoughtful step.",
+    "title": "Your vision.<br><em>Our creativity.</em>",
+    "text": "Tell us a little about your event and we’ll be in touch with the next thoughtful step.",
     "area": "Chicago and suburbs"
   },
   "form": {
