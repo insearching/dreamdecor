@@ -11,8 +11,18 @@
     select.value = storedLanguage;
   }
 
-  const close = (restoreFocus = false) => {
+  let closeTimer;
+  const finishClose = () => {
     menu.hidden = true;
+    menu.classList.remove('is-open', 'is-closing');
+  };
+  const close = (restoreFocus = false) => {
+    clearTimeout(closeTimer);
+    if (!menu.hidden) {
+      menu.classList.remove('is-open');
+      menu.classList.add('is-closing');
+      closeTimer = setTimeout(finishClose, 220);
+    }
     trigger.setAttribute('aria-expanded', 'false');
     if (restoreFocus) trigger.focus();
   };
@@ -24,8 +34,11 @@
     });
   };
   const open = () => {
+    clearTimeout(closeTimer);
     menu.hidden = false;
+    menu.classList.remove('is-closing');
     trigger.setAttribute('aria-expanded', 'true');
+    requestAnimationFrame(() => menu.classList.add('is-open'));
     menu.querySelector(`[data-locale="${select.value}"]`)?.focus();
   };
 

@@ -189,9 +189,19 @@ function setupScrollReveals() {
 
 setupScrollReveals();
 
-document.querySelector('#menuToggle')?.addEventListener('click', () => {
-  document.querySelector('.nav-links')?.classList.toggle('open');
+const menuToggle = document.querySelector('#menuToggle');
+const primaryNavigation = document.querySelector('#primary-navigation');
+const setMenuState = (isOpen) => {
+  primaryNavigation?.classList.toggle('open', isOpen);
+  menuToggle?.classList.toggle('is-open', isOpen);
+  menuToggle?.setAttribute('aria-expanded', String(isOpen));
+  menuToggle?.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+};
+
+menuToggle?.addEventListener('click', () => {
+  setMenuState(!primaryNavigation?.classList.contains('open'));
 });
+primaryNavigation?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenuState(false)));
 
 const siteLanguageToggle = document.querySelector('#languageToggle');
 siteLanguageToggle?.addEventListener('click', () => {

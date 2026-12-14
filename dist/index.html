@@ -11,7 +11,7 @@
     <link rel="apple-touch-icon" href="assets/logos/dreamdecor-icon.png" />
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css?rev=20261213" />
-    <link rel="stylesheet" href="overrides.css?rev=20261213-4" />
+    <link rel="stylesheet" href="overrides.css?rev=20261214-9" />
     <link rel="stylesheet" href="founder.css" />
     <link rel="stylesheet" href="form-ui.css?rev=20261213-3" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css" />
@@ -21,7 +21,7 @@
   <body>
     <header class="site-header">
       <a class="wordmark" href="#top" aria-label="DreamDecor by Uliana home"><img src="assets/logos/dreamdecor-monogram.png" alt="DreamDecor by Uliana" /></a>
-      <nav class="nav-links" aria-label="Primary navigation">
+      <nav class="nav-links" id="primary-navigation" aria-label="Primary navigation">
         <a href="#story" data-i18n="navStory">Our story</a>
         <a href="#services" data-i18n="navServices">What we do</a>
         <a href="#work" data-i18n="navWork">Selected work</a>
@@ -53,7 +53,9 @@
             <option value="en">EN</option><option value="uk">UA</option><option value="es">ES</option><option value="pl">PL</option>
           </select>
         </div>
-        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-navigation">
+          <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </button>
       </div>
     </header>
 
@@ -174,7 +176,7 @@
         <div class="footer-links"><a href="mailto:dreamdecorbyuliana@gmail.com">Email</a><a href="tel:+17089271517">Call</a><a href="#contact">Chicago, IL</a><a href="#top">Back to top ↑</a></div>
       </div>
     </footer>
-    <script src="app.js?rev=20261213-4"></script>
+    <script src="app.js?rev=20261214-1"></script>
     <script src="enhancements.js"></script>
     <script src="content-enhancements.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.12.3/build/js/intlTelInput.min.js"></script>
@@ -187,7 +189,7 @@
     <script src="locales/uk.js?rev=20261213-1"></script>
     <script src="localization.js?rev=20261213-7"></script>
     <script src="localization-extra.js?rev=20261213-2"></script>
-    <script src="language-picker.js?rev=20261213-2"></script>
+    <script src="language-picker.js?rev=20261214-3"></script>
     <script>window.DREAMDECOR_INQUIRY_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyrNU9xGvFV7NE7rRlpIIkXyzzpqJFHt4BACWNe_vnDEvr6voqJSzaWqcZEX81L66hd/exec';</script>
     <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/timepicker-ui@4.8.0/dist/index.umd.js"></script>
