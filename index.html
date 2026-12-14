@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="DreamDecor creates warm, expressive event decor in Chicago." />
+    <title>DreamDecor — thoughtful decor for memorable events</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="icon" type="image/png" href="assets/logos/dreamdecor-icon.png" />
+    <link rel="apple-touch-icon" href="assets/logos/dreamdecor-icon.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?rev=20261213" />
+    <link rel="stylesheet" href="overrides.css?rev=20261214-9" />
+    <link rel="stylesheet" href="founder.css" />
+    <link rel="stylesheet" href="form-ui.css?rev=20261213-3" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/timepicker-ui@4.8.0/dist/css/main.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.12.3/build/css/intlTelInput.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="DreamDecor by Uliana home"><img src="assets/logos/dreamdecor-monogram.png" alt="DreamDecor by Uliana" /></a>
+      <nav class="nav-links" id="primary-navigation" aria-label="Primary navigation">
+        <a href="#story" data-i18n="navStory">Our story</a>
+        <a href="#services" data-i18n="navServices">What we do</a>
+        <a href="#work" data-i18n="navWork">Selected work</a>
+        <a href="#reviews">Reviews</a>
+        <div class="header-cta-group">
+          <a class="nav-cta" href="#contact" data-i18n="navCta">Request a quote</a>
+        </div>
+      </nav>
+      <div class="header-tools">
+        <div class="language-picker" id="languagePicker">
+          <button class="language-picker-trigger" id="languageTrigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+            <span id="languageCurrent">EN</span><span class="language-picker-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="language-picker-menu" id="languageMenu" role="listbox" aria-label="Language" hidden>
+            <button type="button" role="option" data-locale="en" aria-selected="true">English</button>
+            <button type="button" role="option" data-locale="uk" aria-selected="false">Українська</button>
+            <button type="button" role="option" data-locale="es" aria-selected="false">Español</button>
+            <button type="button" role="option" data-locale="pl" aria-selected="false">Polski</button>
+          </div>
+          <select id="languageSelect" aria-hidden="true" tabindex="-1" hidden>
+            <option value="en">EN</option><option value="uk">UA</option><option value="es">ES</option><option value="pl">PL</option>
+          </select>
+        </div>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-navigation">
+          <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero section-pad">
+        <div class="hero-copy reveal">
+          <p class="eyebrow" data-i18n="heroEyebrow">Chicago · events with feeling</p>
+          <h1 data-i18n="heroTitle">Dream Decor <em>by Uliana</em></h1>
+          <p class="hero-text" data-i18n="heroText">Welcome to a world where every dream deserves beautiful decor.</p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#contact" data-i18n="heroButton">Request a quote</a>
+            <div class="social-links hero-social-links" aria-label="Social media">
+              <a class="social-link" href="https://www.instagram.com/chicagodreamdecor/" target="_blank" rel="noopener noreferrer" aria-label="Follow DreamDecor on Instagram">
+                <svg class="social-icon" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" ry="5"></rect><circle cx="12" cy="12" r="4.25"></circle><circle cx="17.4" cy="6.7" r="1.1" class="social-dot"></circle></svg>
+              </a>
+              <a class="social-link" href="https://www.facebook.com/profile.php?id=61557207431056" target="_blank" rel="noopener noreferrer" aria-label="Follow DreamDecor on Facebook">
+                <svg class="social-icon" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="M13.6 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.6 1.7-1.6h1.8V3.8c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.6v3h2.8v8h3.2Z"></path></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="hero-art reveal" aria-label="A warm table setting with dried florals" role="img">
+          <div class="hero-image"></div>
+          <span class="hero-note"><small>softly considered</small></span>
+        </div>
+      </section>
+
+      <section class="story-long section-pad" id="story">
+        <div class="section-heading"><div><p class="eyebrow">A founder’s story · Наша історія</p><h2>Every great dream begins<br /><em>with a little story.</em></h2></div></div>
+        <div class="story-long-grid"><div><p class="large-copy">Hi, I’m Uliana, the founder of Dream Decor by Uliana.</p><p>My journey into event decor began with a simple desire to create a special surprise for my sister. My very first backdrop was far from perfect — but when I saw the joy in her eyes, I realized I wanted to create more.</p><p>That’s how Dream Decor was born: from a little dream into a meaningful business built on creativity, dedication, continuous growth, and attention to every detail.</p></div><div><p>Today, every project starts by listening. From intimate proposals to elegant weddings, family celebrations, and grand events, we transform your ideas into something personal and meaningful.</p><p>Decor is more than flowers, fabrics, or arrangements. It is the atmosphere you feel when you walk into a room — the excitement, the smiles, and the memories you cherish for years.</p><p class="signature">Your dream. Our inspiration.<br /><em>With love, Uliana</em><small>Founder of Dream Decor by Uliana</small></p></div></div>
+      </section>
+
+      <section class="services section-pad" id="services">
+        <div class="section-heading"><div><p class="eyebrow" data-i18n="servicesEyebrow">What we do</p><h2 data-i18n="servicesTitle">Details that set<br /><em>the mood.</em></h2></div></div>
+        <div class="service-grid">
+          <article class="service-card"><h3 data-i18n="service1Title">Table stories</h3><p data-i18n="service1Text">Layered tablescapes, florals, linens, and little details guests notice.</p><span class="service-line"></span></article>
+          <article class="service-card"><h3 data-i18n="service2Title">Styled spaces</h3><p data-i18n="service2Text">A complete visual direction for intimate dinners, celebrations, and launches.</p><span class="service-line"></span></article>
+          <article class="service-card"><h3 data-i18n="service3Title">The finishing touch</h3><p data-i18n="service3Text">Signage, stationery, welcome moments, and thoughtful keepsakes.</p><span class="service-line"></span></article>
+        </div>
+        <div class="details-showcase" aria-label="Decor details gallery">
+          <div class="image-carousel" data-carousel="details">
+            <button class="image-carousel-arrow image-carousel-prev" type="button" aria-label="Previous detail photo">←</button>
+            <div class="image-carousel-track"></div>
+            <button class="image-carousel-arrow image-carousel-next" type="button" aria-label="Next detail photo">→</button>
+          </div>
+          <div class="image-carousel-dots" aria-label="Decor detail photos"></div>
+        </div>
+      </section>
+
+      <section class="create section-pad">
+        <div class="section-heading"><div><p class="eyebrow">From your vision to unforgettable moments</p><h2>What we<br /><em>create.</em></h2></div></div>
+        <div class="create-intro"><p class="large-copy">It all begins with your idea.</p><p>We listen carefully, consider your preferences, offer creative solutions, and work with you to refine every detail. From concept development to delivery, installation, and breakdown, we take care of every stage.</p></div>
+        <div class="create-grid"><span>Main displays &amp; photo backdrops</span><span>Welcome stations &amp; entrance decor</span><span>Table centerpieces</span><span>Ceremony, arch &amp; aisle decor</span><span>Church decor</span><span>Balloon decor</span><span>Decorative floral arrangements</span><span>Candle decor</span><span>Fabric draping &amp; styling</span><span>Custom decor &amp; personalized details</span><span>Full event styling &amp; decor</span></div>
+        <p class="closing-note">To us, decor is more than just beauty. It is a way to bring your dreams to life — and that is exactly why Dream Decor exists.</p>
+      </section>
+
+      <section class="work section-pad" id="work">
+        <div class="section-heading"><div><p class="eyebrow" data-i18n="workEyebrow">Selected work</p><h2 data-i18n="workTitle">Every celebration<br /><em>tells a story.</em></h2></div></div>
+        <div class="event-showcase" id="eventShowcase">
+          <div class="image-carousel" data-carousel="events" aria-label="Event decor gallery">
+            <button class="image-carousel-arrow image-carousel-prev" type="button" aria-label="Previous event photo">←</button>
+            <div class="image-carousel-track"></div>
+            <button class="image-carousel-arrow image-carousel-next" type="button" aria-label="Next event photo">→</button>
+          </div>
+          <div class="image-carousel-dots" aria-label="Event photos"></div>
+        </div>
+      </section>
+
+      <section class="reviews section-pad" id="reviews">
+        <div class="section-heading"><div><p class="eyebrow">Kind words</p><h2>What our clients say</h2></div></div>
+        <div class="image-carousel review-carousel" data-carousel="reviews" aria-label="Client review gallery">
+          <button class="image-carousel-arrow image-carousel-prev" type="button" aria-label="Previous review">←</button>
+          <div class="image-carousel-track"></div>
+          <button class="image-carousel-arrow image-carousel-next" type="button" aria-label="Next review">→</button>
+        </div>
+        <div class="image-carousel-dots" aria-label="Client reviews"></div>
+      </section>
+
+      <section class="process section-pad">
+        <div class="section-heading"><div><p class="eyebrow">Booking &amp; payment</p><h2>Clear steps,<br /><em>beautiful results.</em></h2></div></div>
+        <div class="process-grid"><div><h3>Tell us your vision</h3><p>Share your ideas, date, setting, and the feeling you want to create.</p></div><div><h3>Refine the concept</h3><p>We develop the decor concept and pricing together, then provide a service agreement.</p></div><div><h3>Secure your date</h3><p>A signed agreement and 50% reservation payment officially reserve your event date.</p></div><div><h3>Bring it to life</h3><p>The remaining 50% balance is due no later than seven days before the event.</p></div></div><p class="process-note">Submitting an inquiry does not confirm a reservation. Your date is officially reserved after the agreement is signed and the initial payment is received.</p>
+      </section>
+
+      <section class="contact section-pad" id="contact">
+        <div class="contact-copy"><p class="eyebrow" data-i18n="contactEyebrow">Have something in mind?</p><h2 data-i18n="contactTitle">Your vision. Our creativity.</h2><p data-i18n="contactText">Tell us a little about your event and we’ll be in touch with the next thoughtful step.</p><div class="contact-details"><a class="contact-link" href="mailto:dreamdecorbyuliana@gmail.com">dreamdecorbyuliana@gmail.com</a><a class="contact-link" href="tel:+17089271517">+1 708 927 1517</a><span>Chicago, IL 60618<br /><small>Chicago and suburbs</small></span></div></div>
+        <form class="quote-form" id="quoteForm"><label><span data-i18n="formName">Your name</span><input required name="name" placeholder="Jane Smith" /></label><label><span data-i18n="formEmail">Email address</span><input required type="email" name="email" placeholder="jane@email.com" /></label><label><span data-i18n="formType">What are you planning?</span><select name="type"><option>Weddings · Весілля</option><option>Bridal Showers · Передвесільні вечірки</option><option>Wedding Ceremonies · Весільні церемонії</option><option>Church Wedding Decor · Весільне оформлення церков</option><option>Anniversaries · Річниці</option><option>Birthday Parties · Дні народження</option><option>Baptisms &amp; Christenings · Хрестини</option><option>First Communions · Перше причастя</option><option>Baby Showers · Свята майбутніх мам</option><option>Gender Reveal Parties · Вечірки з розкриття статі дитини</option><option>Graduation Parties · Випускні</option><option>Corporate Events · Корпоративні заходи</option><option>Private Celebrations · Приватні святкування</option><option>Other Special Occasions · Інші особливі події</option></select></label><label><span data-i18n="formMessage">A few details</span><textarea name="message" rows="3" placeholder="Date, feeling, guest count…"></textarea></label><!-- Inspiration files temporarily disabled. Re-enable this field when uploads are needed. <label class="file-field"><span data-i18n="formPhotos">Inspiration photos</span><input id="photoInput" type="file" name="photos" accept="image/*,video/*" multiple /><small data-i18n="formPhotosHint">Add photos or short videos of the decor you love.</small><strong id="fileNote"></strong></label> --><button class="button button-dark" type="submit" data-i18n="formButton">Send inquiry</button><p class="form-note" id="formNote" role="status"></p></form>
+      </section>
+    </main>
+
+    <div class="inquiry-processing-modal" id="inquiryProcessing" hidden>
+      <div class="inquiry-processing-dialog" role="dialog" aria-modal="true" aria-labelledby="inquiryProcessingTitle" aria-describedby="inquiryProcessingMessage">
+        <span class="inquiry-spinner" aria-hidden="true"></span>
+        <h2 id="inquiryProcessingTitle">Sending your inquiry</h2>
+        <p id="inquiryProcessingMessage">Please wait while we send your details to DreamDecor.</p>
+      </div>
+    </div>
+
+    <div class="success-modal" id="inquirySuccess" hidden>
+      <div class="success-dialog" role="dialog" aria-modal="true" aria-labelledby="inquirySuccessTitle">
+        <p class="eyebrow">Inquiry received</p>
+        <h2 id="inquirySuccessTitle">Your inquiry was submitted successfully.</h2>
+        <p>Thank you. DreamDecor will review your details and get back to you soon.</p>
+        <button class="button button-dark" type="button" id="inquirySuccessClose">Close</button>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <a class="wordmark" href="#top" aria-label="DreamDecor by Uliana home"><img src="assets/logos/dreamdecor-monogram.png" alt="DreamDecor by Uliana" /></a>
+        <p>Thoughtful decor for memorable events.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#story" data-i18n="navStory">Our story</a>
+        <a href="#services" data-i18n="navServices">What we do</a>
+        <a href="#work" data-i18n="navWork">Selected work</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact" data-i18n="navCta">Request a quote</a>
+      </nav>
+      <div class="footer-actions">
+        <div class="social-links" aria-label="Social media">
+          <a class="social-link" href="https://www.instagram.com/chicagodreamdecor/" target="_blank" rel="noopener noreferrer" aria-label="Follow DreamDecor on Instagram">
+            <svg class="social-icon" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" ry="5"></rect><circle cx="12" cy="12" r="4.25"></circle><circle cx="17.4" cy="6.7" r="1.1" class="social-dot"></circle></svg>
+          </a>
+          <a class="social-link" href="https://www.facebook.com/profile.php?id=61557207431056" target="_blank" rel="noopener noreferrer" aria-label="Follow DreamDecor on Facebook">
+            <svg class="social-icon" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="M13.6 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.6 1.7-1.6h1.8V3.8c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.6v3h2.8v8h3.2Z"></path></svg>
+          </a>
+        </div>
+        <div class="footer-links"><a href="mailto:dreamdecorbyuliana@gmail.com">Email</a><a href="tel:+17089271517">Call</a><a href="#contact">Chicago, IL</a><a href="#top">Back to top ↑</a></div>
+      </div>
+    </footer>
+    <script src="app.js?rev=20261214-1"></script>
+    <script src="enhancements.js"></script>
+    <script src="content-enhancements.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.12.3/build/js/intlTelInput.min.js"></script>
+    <script src="phone-input.js"></script>
+    <script src="form-ui.js"></script>
+    <script src="mobile-file-mode.js"></script>
+    <script src="locales/en.js?rev=20261214-8"></script>
+    <script src="locales/es.js?rev=20261214-8"></script>
+    <script src="locales/pl.js?rev=20261214-8"></script>
+    <script src="locales/uk.js?rev=20261214-8"></script>
+    <script src="localization.js?rev=20261214-8"></script>
+    <script src="localization-extra.js?rev=20261213-2"></script>
+    <script src="language-picker.js?rev=20261214-3"></script>
+    <script>window.DREAMDECOR_INQUIRY_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyrNU9xGvFV7NE7rRlpIIkXyzzpqJFHt4BACWNe_vnDEvr6voqJSzaWqcZEX81L66hd/exec';</script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/timepicker-ui@4.8.0/dist/index.umd.js"></script>
+    <script src="form-enhancements.js?rev=20261213-2"></script>
+  </body>
+</html>

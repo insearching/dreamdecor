@@ -1,0 +1,9 @@
+.story-long{background-color:#d8d1c7;background-image:linear-gradient(90deg,rgba(247,243,237,.94) 0%,rgba(247,243,237,.82) 23%,rgba(247,243,237,.08) 43%,rgba(247,243,237,.08) 57%,rgba(247,243,237,.82) 77%,rgba(247,243,237,.94) 100%),url('founder.jpg');background-position:center 42%;background-size:cover;min-height:920px;position:relative}
+.story-long .section-heading,.story-long-grid{position:relative;z-index:1}
+.story-long .section-heading>div{background:rgba(247,243,237,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:1.35rem 1.6rem}
+.story-long-grid{grid-template-areas:'left center right';grid-template-columns:minmax(0,1fr) minmax(210px,25vw) minmax(0,1fr);margin-top:4rem}
+.story-long-grid>div:first-child{grid-area:left;background:rgba(247,243,237,.88);padding:1.6rem 1.8rem}
+.story-long-grid>div:nth-child(2){grid-area:right;background:rgba(247,243,237,.88);padding:1.6rem 1.8rem}
+.story-long-grid::after{content:'';grid-area:center}
+.story-long-grid p{max-width:none}
+@media(max-width:800px){.story-long{background-image:linear-gradient(rgba(247,243,237,.72),rgba(247,243,237,.88)),url('founder.jpg');background-position:center top;min-height:0}.story-long-grid{display:block;margin-top:2rem}.story-long-grid>div:first-child,.story-long-grid>div:nth-child(2){background:rgba(247,243,237,.88);padding:1.2rem}.story-long-grid>div+div{margin-top:1rem}}
