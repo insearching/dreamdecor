@@ -2,9 +2,11 @@
   const form = document.querySelector('#quoteForm');
   if (!form) return;
 
-  // Set this to the deployed Google Apps Script web-app URL before publishing.
+  // The public endpoint is configured in index.html; PHP calls Apps Script server-to-server.
   const inquiryEndpoint = window.DREAMDECOR_INQUIRY_ENDPOINT || '';
-  const maxUploadBytes = 8 * 1024 * 1024;
+  const maxFiles = 3;
+  const maxFileBytes = 5 * 1024 * 1024;
+  const maxUploadBytes = 12 * 1024 * 1024;
 
   const choices = {
     en: {
@@ -19,6 +21,9 @@
       processingTitle: 'Sending your inquiry',
       processingMessage: 'Please wait while we send your details to DreamDecor.',
       sendError: 'We could not send your inquiry. Please try again or email us directly.',
+      tooLarge: 'Each image must be 5 MB or smaller, and all images together must be 12 MB or smaller.',
+      invalidFile: 'Please choose image files only (JPEG, PNG, WebP, or HEIC/HEIF).',
+      tooManyFiles: 'You can attach up to 3 images.',
       button: 'Send inquiry',
       fields: {
         name: 'Your name', email: 'Email address', type: 'What are you planning?', message: 'A few details', photos: 'Inspiration files', phone: 'Phone number', contact_method: 'Preferred contact method', language: 'Preferred language', date: 'Event date', time: 'Event start time', venue: 'Venue name or address', guests: 'Estimated guests', tables: 'Number of tables', budget: 'Estimated decor budget', links: 'Pinterest, Instagram, or other inspiration links', source: 'How did you hear about us?'
@@ -43,6 +48,9 @@
       processingTitle: 'Надсилаємо вашу заявку',
       processingMessage: 'Будь ласка, зачекайте, поки ми надішлемо ваші дані DreamDecor.',
       sendError: 'Не вдалося надіслати заявку. Спробуйте ще раз або напишіть нам на email.',
+      tooLarge: 'Кожне зображення має бути до 5 МБ, а всі зображення разом — до 12 МБ.',
+      invalidFile: 'Вибирайте лише зображення JPEG, PNG, WebP або HEIC/HEIF.',
+      tooManyFiles: 'Можна додати не більше 3 зображень.',
       button: 'Надіслати заявку',
       fields: {
         name: 'Ваше ім’я', email: 'Електронна пошта', type: 'Що ви плануєте?', message: 'Кілька деталей', photos: 'Файли для натхнення', phone: 'Номер телефону', contact_method: 'Бажаний спосіб зв’язку', language: 'Бажана мова', date: 'Дата події', time: 'Час початку', venue: 'Місце або адреса', guests: 'Орієнтовна кількість гостей', tables: 'Кількість столів', budget: 'Орієнтовний бюджет декору', links: 'Посилання на Pinterest, Instagram або інші джерела', source: 'Як ви про нас дізналися?'
@@ -59,14 +67,14 @@
 
   choices.es = {
     ...choices.en,
-    required: 'Completa este campo.', email: 'Introduce un correo electrónico válido.', phone: 'Introduce un número de teléfono válido.', select: 'Selecciona una opción.', number: 'Usa solo dígitos.', url: 'Introduce una URL válida.', sent: 'Gracias — tu consulta está lista para ser revisada.', sending: 'Enviando tu consulta…', processingTitle: 'Enviando tu consulta', processingMessage: 'Espera mientras enviamos tus datos a DreamDecor.', sendError: 'No hemos podido enviar tu consulta. Inténtalo de nuevo o escríbenos directamente.', notConfigured: 'El envío de consultas aún no está configurado. Escríbenos directamente por correo.', tooLarge: 'Mantén todos los archivos subidos por debajo de 8 MB en total.', successEyebrow: 'Consulta recibida', successTitle: 'Tu consulta se ha enviado correctamente.', successMessage: 'Gracias. DreamDecor revisará tus datos y se pondrá en contacto contigo pronto.', button: 'Enviar consulta',
+    required: 'Completa este campo.', email: 'Introduce un correo electrónico válido.', phone: 'Introduce un número de teléfono válido.', select: 'Selecciona una opción.', number: 'Usa solo dígitos.', url: 'Introduce una URL válida.', sent: 'Gracias — tu consulta está lista para ser revisada.', sending: 'Enviando tu consulta…', processingTitle: 'Enviando tu consulta', processingMessage: 'Espera mientras enviamos tus datos a DreamDecor.', sendError: 'No hemos podido enviar tu consulta. Inténtalo de nuevo o escríbenos directamente.', notConfigured: 'El envío de consultas aún no está configurado. Escríbenos directamente por correo.', tooLarge: 'Cada imagen debe pesar 5 MB o menos y el total no puede superar 12 MB.', invalidFile: 'Elige solo imágenes JPEG, PNG, WebP o HEIC/HEIF.', tooManyFiles: 'Puedes adjuntar hasta 3 imágenes.', successEyebrow: 'Consulta recibida', successTitle: 'Tu consulta se ha enviado correctamente.', successMessage: 'Gracias. DreamDecor revisará tus datos y se pondrá en contacto contigo pronto.', button: 'Enviar consulta',
     fields: { name: 'Tu nombre', email: 'Correo electrónico', type: '¿Qué estás organizando?', message: 'Algunos detalles', photos: 'Archivos de inspiración', phone: 'Número de teléfono', contact_method: 'Forma de contacto preferida', language: 'Idioma preferido', date: 'Fecha del evento', time: 'Hora de inicio', venue: 'Nombre o dirección del lugar', guests: 'Número aproximado de invitados', tables: 'Número de mesas', budget: 'Presupuesto estimado', links: 'Enlaces de Pinterest, Instagram u otras inspiraciones', source: '¿Cómo nos conociste?' },
     placeholders: { phone: '708-927-1517', message: 'Fecha, ambiente, número de invitados…', date: 'Selecciona la fecha', time: 'Selecciona la hora', venue: 'Dirección dentro del área de Chicago', links: 'https://…' },
     types: ['Selecciona una opción', ...window.DREAMDECOR_TRANSLATIONS.es.types], contact: ['Selecciona tu forma de contacto', 'Mensaje', 'Llamada telefónica', 'Correo electrónico'], languages: ['Selecciona tu idioma', 'Español', 'Inglés', 'Ucraniano', 'Otro idioma'], sources: ['Selecciona una opción', ...window.DREAMDECOR_TRANSLATIONS.es.sources], budgets: ['Selecciona tu presupuesto', ...window.DREAMDECOR_TRANSLATIONS.es.budgets.slice(1)], setting: 'Lugar del evento', decor: 'Intereses de decoración'
   };
   choices.pl = {
     ...choices.en,
-    required: 'Wypełnij to pole.', email: 'Wpisz poprawny adres e-mail.', phone: 'Wpisz poprawny numer telefonu.', select: 'Wybierz opcję.', number: 'Używaj tylko cyfr.', url: 'Wpisz poprawny adres URL.', sent: 'Dziękujemy — Twoje zapytanie jest gotowe do obsługi.', sending: 'Wysyłamy Twoje zapytanie…', processingTitle: 'Wysyłamy Twoje zapytanie', processingMessage: 'Poczekaj, aż wyślemy Twoje dane do DreamDecor.', sendError: 'Nie udało się wysłać zapytania. Spróbuj ponownie lub napisz do nas bezpośrednio.', notConfigured: 'Wysyłanie zapytań nie jest jeszcze skonfigurowane. Napisz do nas bezpośrednio.', tooLarge: 'Łączny rozmiar przesłanych plików nie może przekraczać 8 MB.', successEyebrow: 'Zapytanie otrzymane', successTitle: 'Twoje zapytanie zostało pomyślnie wysłane.', successMessage: 'Dziękujemy. DreamDecor przejrzy Twoje dane i wkrótce się z Tobą skontaktuje.', button: 'Wyślij zapytanie',
+    required: 'Wypełnij to pole.', email: 'Wpisz poprawny adres e-mail.', phone: 'Wpisz poprawny numer telefonu.', select: 'Wybierz opcję.', number: 'Używaj tylko cyfr.', url: 'Wpisz poprawny adres URL.', sent: 'Dziękujemy — Twoje zapytanie jest gotowe do obsługi.', sending: 'Wysyłamy Twoje zapytanie…', processingTitle: 'Wysyłamy Twoje zapytanie', processingMessage: 'Poczekaj, aż wyślemy Twoje dane do DreamDecor.', sendError: 'Nie udało się wysłać zapytania. Spróbuj ponownie lub napisz do nas bezpośrednio.', notConfigured: 'Wysyłanie zapytań nie jest jeszcze skonfigurowane. Napisz do nas bezpośrednio.', tooLarge: 'Każdy obraz może mieć maksymalnie 5 MB, a łączny rozmiar nie może przekroczyć 12 MB.', invalidFile: 'Wybierz tylko obrazy JPEG, PNG, WebP lub HEIC/HEIF.', tooManyFiles: 'Możesz dodać maksymalnie 3 obrazy.', successEyebrow: 'Zapytanie otrzymane', successTitle: 'Twoje zapytanie zostało pomyślnie wysłane.', successMessage: 'Dziękujemy. DreamDecor przejrzy Twoje dane i wkrótce się z Tobą skontaktuje.', button: 'Wyślij zapytanie',
     fields: { name: 'Imię i nazwisko', email: 'Adres e-mail', type: 'Co planujesz?', message: 'Kilka szczegółów', photos: 'Pliki inspiracji', phone: 'Numer telefonu', contact_method: 'Preferowana forma kontaktu', language: 'Preferowany język', date: 'Data wydarzenia', time: 'Godzina rozpoczęcia', venue: 'Nazwa lub adres miejsca', guests: 'Przybliżona liczba gości', tables: 'Liczba stołów', budget: 'Szacowany budżet dekoracji', links: 'Linki do Pinteresta, Instagrama lub inspiracji', source: 'Jak nas znalazłaś/znalazłeś?' },
     placeholders: { phone: '708-927-1517', message: 'Data, nastrój, liczba gości…', date: 'Wybierz datę', time: 'Wybierz godzinę', venue: 'Adres w okolicach Chicago', links: 'https://…' },
     types: ['Wybierz opcję', ...window.DREAMDECOR_TRANSLATIONS.pl.types], contact: ['Wybierz formę kontaktu', 'Wiadomość', 'Telefon', 'E-mail'], languages: ['Wybierz język', 'Polski', 'Angielski', 'Ukraiński', 'Inny język'], sources: ['Wybierz opcję', ...window.DREAMDECOR_TRANSLATIONS.pl.sources], budgets: ['Wybierz budżet', ...window.DREAMDECOR_TRANSLATIONS.pl.budgets.slice(1)], setting: 'Miejsce wydarzenia', decor: 'Zakres dekoracji'
@@ -256,28 +264,16 @@
     return invalid;
   };
 
-  const readFile = (file) => new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve({ name: file.name, type: file.type, size: file.size, data: String(reader.result).split(',')[1] || '' });
-    reader.onerror = () => reject(reader.error || new Error('Unable to read file'));
-    reader.readAsDataURL(file);
-  });
-
-  const getPayload = async () => {
-    const values = {};
-    [...form.elements].forEach((field) => {
-      if (!field.name || field.type === 'file') return;
-      if (field.type === 'checkbox') {
-        if (!values[field.name]) values[field.name] = [];
-        if (field.checked) values[field.name].push(field.value);
-      } else if (field.type !== 'radio' || field.checked) {
-        values[field.name] = field.value;
-      }
-    });
-    const files = [...(form.elements.photos?.files || [])];
-    const uploadBytes = files.reduce((total, file) => total + file.size, 0);
-    if (uploadBytes > maxUploadBytes) throw new Error('uploads-too-large');
-    return { submittedAt: new Date().toISOString(), ...values, files: await Promise.all(files.map(readFile)) };
+  const getPayload = () => {
+    const input = form.querySelector('input[type="file"]');
+    const files = [...(input?.files || [])];
+    if (files.length > maxFiles) throw new Error('too-many-files');
+    if (files.some((file) => !file.type.startsWith('image/'))) throw new Error('invalid-file');
+    if (files.some((file) => file.size > maxFileBytes)) throw new Error('uploads-too-large');
+    if (files.reduce((total, file) => total + file.size, 0) > maxUploadBytes) throw new Error('uploads-too-large');
+    const payload = new FormData(form);
+    payload.append('submittedAt', new Date().toISOString());
+    return payload;
   };
   [...form.elements].forEach((field) => {
     if (!field.willValidate) return;
@@ -298,13 +294,14 @@
     if (note) note.textContent = t.sending;
     openProcessingModal(t);
     try {
-      const payload = await getPayload();
-      await fetch(inquiryEndpoint, {
+      const payload = getPayload();
+      const response = await fetch(inquiryEndpoint, {
         method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload),
+        body: payload,
       });
+      let result = null;
+      try { result = await response.json(); } catch (_) { throw new Error('invalid-response'); }
+      if (!response.ok || !result?.ok) throw new Error(result?.error || 'request-failed');
       if (note) note.textContent = t.sent;
       form.reset();
       openSuccessModal();
@@ -315,9 +312,9 @@
       }
     } catch (error) {
       closeProcessingModal();
-      if (note) note.textContent = error.message === 'uploads-too-large'
-        ? (t.tooLarge || 'Please keep all uploaded files under 8 MB total.')
-        : t.sendError;
+      if (note) note.textContent = error.message === 'uploads-too-large' ? t.tooLarge
+        : error.message === 'too-many-files' ? t.tooManyFiles
+          : error.message === 'invalid-file' ? t.invalidFile : t.sendError;
     } finally {
       closeProcessingModal();
       if (button) button.disabled = false;
