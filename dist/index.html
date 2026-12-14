@@ -11,7 +11,7 @@
     <link rel="apple-touch-icon" href="assets/logos/dreamdecor-icon.png" />
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css?rev=20261213" />
-    <link rel="stylesheet" href="overrides.css?rev=20261214-9" />
+    <link rel="stylesheet" href="overrides.css?rev=20261214-10" />
     <link rel="stylesheet" href="founder.css" />
     <link rel="stylesheet" href="form-ui.css?rev=20261213-3" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css" />
@@ -154,6 +154,16 @@
       </div>
     </div>
 
+    <div class="inquiry-error-modal" id="inquiryError" hidden>
+      <div class="inquiry-error-dialog" role="dialog" aria-modal="true" aria-labelledby="inquiryErrorTitle" aria-describedby="inquiryErrorMessage">
+        <p class="eyebrow">Something went wrong</p>
+        <h2 id="inquiryErrorTitle">We could not send your inquiry.</h2>
+        <p id="inquiryErrorMessage">Please try again or email us directly.</p>
+        <small id="inquiryErrorReference" class="inquiry-error-reference" hidden></small>
+        <button class="button button-dark" type="button" id="inquiryErrorClose">Close</button>
+      </div>
+    </div>
+
     <footer class="site-footer">
       <div class="footer-brand">
         <a class="wordmark" href="#top" aria-label="DreamDecor by Uliana home"><img src="assets/logos/dreamdecor-monogram.png" alt="DreamDecor by Uliana" /></a>
@@ -195,6 +205,6 @@
     <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/timepicker-ui@4.8.0/dist/index.umd.js"></script>
     <script>window.DREAMDECOR_INQUIRY_ENDPOINT = '/api/submit-inquiry.php';</script>
-    <script src="form-enhancements.js?rev=20261214-1"></script>
+    <script src="form-enhancements.js?rev=20261214-2"></script>
   </body>
 </html>

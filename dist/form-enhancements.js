@@ -21,6 +21,8 @@
       processingTitle: 'Sending your inquiry',
       processingMessage: 'Please wait while we send your details to DreamDecor.',
       sendError: 'We could not send your inquiry. Please try again or email us directly.',
+      endpointUnavailable: 'The inquiry service is unavailable on this website. Please email us directly.',
+      errorTitle: 'We could not send your inquiry.', errorClose: 'Close', errorReference: 'Reference:',
       tooLarge: 'Each image must be 5 MB or smaller, and all images together must be 12 MB or smaller.',
       invalidFile: 'Please choose image files only (JPEG, PNG, WebP, or HEIC/HEIF).',
       tooManyFiles: 'You can attach up to 3 images.',
@@ -48,6 +50,8 @@
       processingTitle: 'Надсилаємо вашу заявку',
       processingMessage: 'Будь ласка, зачекайте, поки ми надішлемо ваші дані DreamDecor.',
       sendError: 'Не вдалося надіслати заявку. Спробуйте ще раз або напишіть нам на email.',
+      endpointUnavailable: 'Сервіс заявок недоступний на цьому сайті. Будь ласка, напишіть нам на email.',
+      errorTitle: 'Не вдалося надіслати заявку.', errorClose: 'Закрити', errorReference: 'Номер звернення:',
       tooLarge: 'Кожне зображення має бути до 5 МБ, а всі зображення разом — до 12 МБ.',
       invalidFile: 'Вибирайте лише зображення JPEG, PNG, WebP або HEIC/HEIF.',
       tooManyFiles: 'Можна додати не більше 3 зображень.',
@@ -182,6 +186,11 @@
   const processingMessage = document.querySelector('#inquiryProcessingMessage');
   const successModal = document.querySelector('#inquirySuccess');
   const successClose = document.querySelector('#inquirySuccessClose');
+  const errorModal = document.querySelector('#inquiryError');
+  const errorClose = document.querySelector('#inquiryErrorClose');
+  const errorTitle = document.querySelector('#inquiryErrorTitle');
+  const errorMessage = document.querySelector('#inquiryErrorMessage');
+  const errorReference = document.querySelector('#inquiryErrorReference');
   const openSuccessModal = () => {
     if (!successModal) return;
     const t = getLanguage();
@@ -202,6 +211,23 @@
     successModal.hidden = true;
     form.querySelector('button[type="submit"]')?.focus();
   };
+  const openErrorModal = (t, message, requestId = '') => {
+    if (!errorModal) return;
+    if (errorTitle) errorTitle.textContent = t.errorTitle || t.sendError;
+    if (errorMessage) errorMessage.textContent = message || t.sendError;
+    if (errorReference) {
+      errorReference.textContent = requestId ? `${t.errorReference || 'Reference:'} ${requestId}` : '';
+      errorReference.hidden = !requestId;
+    }
+    if (errorClose) errorClose.textContent = t.errorClose || 'Close';
+    errorModal.hidden = false;
+    errorClose?.focus();
+  };
+  const closeErrorModal = () => {
+    if (!errorModal) return;
+    errorModal.hidden = true;
+    form.querySelector('button[type="submit"]')?.focus();
+  };
   const openProcessingModal = (t) => {
     if (!processingModal) return;
     if (processingTitle) processingTitle.textContent = t.processingTitle;
@@ -216,7 +242,13 @@
   };
   successClose?.addEventListener('click', closeSuccessModal);
   successModal?.addEventListener('click', (event) => { if (event.target === successModal) closeSuccessModal(); });
-  document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && successModal && !successModal.hidden) closeSuccessModal(); });
+  errorClose?.addEventListener('click', closeErrorModal);
+  errorModal?.addEventListener('click', (event) => { if (event.target === errorModal) closeErrorModal(); });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (errorModal && !errorModal.hidden) closeErrorModal();
+    else if (successModal && !successModal.hidden) closeSuccessModal();
+  });
   form.noValidate = true;
 
   const getLanguage = () => choices[document.documentElement.lang] || choices.en;
@@ -293,15 +325,25 @@
     if (button) button.disabled = true;
     if (note) note.textContent = t.sending;
     openProcessingModal(t);
+    const requestId = `web-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+    const startedAt = performance.now();
+    console.info('[DreamDecor inquiry] submit started', { requestId, endpoint: inquiryEndpoint, attachmentCount: form.querySelector('input[type="file"]')?.files?.length || 0 });
     try {
       const payload = getPayload();
       const response = await fetch(inquiryEndpoint, {
         method: 'POST',
         body: payload,
+        headers: { 'X-DreamDecor-Request-Id': requestId },
       });
       let result = null;
-      try { result = await response.json(); } catch (_) { throw new Error('invalid-response'); }
-      if (!response.ok || !result?.ok) throw new Error(result?.error || 'request-failed');
+      try { result = await response.json(); } catch (_) { result = null; }
+      console.info('[DreamDecor inquiry] response received', { requestId, status: response.status, ok: response.ok, elapsedMs: Math.round(performance.now() - startedAt), serverRequestId: result?.requestId || null });
+      if (!response.ok || !result?.ok) {
+        const failure = new Error(result?.error || `http-${response.status}`);
+        failure.status = response.status;
+        failure.requestId = result?.requestId || requestId;
+        throw failure;
+      }
       if (note) note.textContent = t.sent;
       form.reset();
       openSuccessModal();
@@ -312,9 +354,13 @@
       }
     } catch (error) {
       closeProcessingModal();
-      if (note) note.textContent = error.message === 'uploads-too-large' ? t.tooLarge
+      const isUnavailable = error.message === 'http-405' || error.message === 'http-404' || error.message === 'Failed to fetch';
+      const visibleMessage = error.message === 'uploads-too-large' ? t.tooLarge
         : error.message === 'too-many-files' ? t.tooManyFiles
-          : error.message === 'invalid-file' ? t.invalidFile : t.sendError;
+          : error.message === 'invalid-file' ? t.invalidFile : isUnavailable ? t.endpointUnavailable : t.sendError;
+      console.error('[DreamDecor inquiry] submit failed', { requestId: error.requestId || requestId, status: error.status || null, code: error.message, elapsedMs: Math.round(performance.now() - startedAt), error });
+      if (note) note.textContent = visibleMessage;
+      if (!['uploads-too-large', 'too-many-files', 'invalid-file'].includes(error.message)) openErrorModal(t, visibleMessage, error.requestId || requestId);
     } finally {
       closeProcessingModal();
       if (button) button.disabled = false;

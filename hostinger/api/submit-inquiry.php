@@ -11,6 +11,8 @@ const VIEW_BASE_URL = '';
 
 $storageRoot = getenv('DREAMDECOR_PRIVATE_STORAGE') ?: dirname(__DIR__) . '/private-storage';
 $appsScriptUrl = getenv('DREAMDECOR_APPS_SCRIPT_URL') ?: APPS_SCRIPT_URL;
+$requestId = bin2hex(random_bytes(6));
+$startedAt = microtime(true);
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 $allowedOrigin = getenv('DREAMDECOR_ALLOWED_ORIGIN') ?: '';
 if ($origin !== '' && $origin === $allowedOrigin) {
@@ -27,11 +29,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit;
 }
 
-function respond(bool $ok, string $message = '', int $status = 200)
+function logEvent(string $event, array $context = []): void
+{
+    error_log('[DreamDecor inquiry] ' . json_encode(['event' => $event] + $context, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+}
+
+function respond(bool $ok, string $message = '', int $status = 200, string $requestId = ''): void
 {
     http_response_code($status);
     header('Content-Type: application/json; charset=utf-8');
-    echo json_encode($ok ? ['ok' => true] : ['ok' => false, 'error' => $message], JSON_UNESCAPED_UNICODE);
+    $body = $ok ? ['ok' => true] : ['ok' => false, 'error' => $message];
+    if ($requestId !== '') $body['requestId'] = $requestId;
+    echo json_encode($body, JSON_UNESCAPED_UNICODE);
     exit;
 }
 
@@ -129,11 +138,33 @@ function sendToAppsScript(string $url, array $payload): bool
     return $status >= 200 && $status < 300 && is_array($response) && ($response['ok'] ?? false) === true;
 }
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') respond(false, 'Method not allowed.', 405);
-if (!is_dir($storageRoot) && !@mkdir($storageRoot, 0700, true)) respond(false, 'Unable to save inquiry.', 500);
-if (rateLimited($storageRoot)) respond(false, 'Too many requests. Please try again later.', 429);
-if ($appsScriptUrl === '') respond(false, 'Inquiry service is not configured.', 503);
-if (!is_dir($storageRoot . '/inquiries') && !@mkdir($storageRoot . '/inquiries', 0700, true)) respond(false, 'Unable to save inquiry.', 500);
+logEvent('request_started', [
+    'requestId' => $requestId,
+    'method' => $_SERVER['REQUEST_METHOD'] ?? '',
+    'contentType' => $_SERVER['CONTENT_TYPE'] ?? '',
+    'contentLength' => (int)($_SERVER['CONTENT_LENGTH'] ?? 0),
+    'origin' => $origin,
+]);
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    logEvent('method_rejected', ['requestId' => $requestId]);
+    respond(false, 'Method not allowed.', 405, $requestId);
+}
+if (!is_dir($storageRoot) && !@mkdir($storageRoot, 0700, true)) {
+    logEvent('storage_root_unavailable', ['requestId' => $requestId]);
+    respond(false, 'Unable to save inquiry.', 500, $requestId);
+}
+if (rateLimited($storageRoot)) {
+    logEvent('rate_limited', ['requestId' => $requestId]);
+    respond(false, 'Too many requests. Please try again later.', 429, $requestId);
+}
+if ($appsScriptUrl === '') {
+    logEvent('apps_script_not_configured', ['requestId' => $requestId]);
+    respond(false, 'Inquiry service is not configured.', 503, $requestId);
+}
+if (!is_dir($storageRoot . '/inquiries') && !@mkdir($storageRoot . '/inquiries', 0700, true)) {
+    logEvent('inquiry_storage_unavailable', ['requestId' => $requestId]);
+    respond(false, 'Unable to save inquiry.', 500, $requestId);
+}
 
 $fields = validRequestFields();
 $files = uploadedFiles();
@@ -168,6 +199,8 @@ try {
 } catch (Throwable $error) {
     if (is_resource($finfo)) fclose($finfo);
     cleanup($directory);
-    respond(false, 'We could not save your inquiry. Please try again.', 502);
+    logEvent('request_failed', ['requestId' => $requestId, 'error' => $error->getMessage(), 'elapsedMs' => (int)round((microtime(true) - $startedAt) * 1000)]);
+    respond(false, 'We could not save your inquiry. Please try again.', 502, $requestId);
 }
-respond(true);
+logEvent('request_completed', ['requestId' => $requestId, 'attachmentCount' => count($uploaded), 'elapsedMs' => (int)round((microtime(true) - $startedAt) * 1000)]);
+respond(true, '', 200, $requestId);
