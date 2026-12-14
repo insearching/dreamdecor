@@ -1,6 +1,8 @@
 name: Publish Hostinger branch
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -14,17 +16,10 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Assemble Hostinger release
-        run: |
-          rm -rf .hostinger-release
-          mkdir -p .hostinger-release
-          cp -R dist/. .hostinger-release/
-          cp -R hostinger/. .hostinger-release/
-
-      - name: Publish site and PHP API to release branch
+      - name: Publish dist to gh-pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: release
-          publish_dir: ./.hostinger-release
+          publish_dir: ./dist
           force_orphan: true

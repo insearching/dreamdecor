@@ -146,7 +146,7 @@ window.DREAMDECOR_TRANSLATIONS.en = {
     "type": "What are you planning?",
     "message": "A few details",
     "photos": "Inspiration files",
-    "photosHint": "Add up to 3 images (JPEG, PNG, WebP, or HEIC/HEIF). Maximum 5 MB each.",
+    "photosHint": "Add photos or short videos of the decor you love.",
     "phone": "Phone number",
     "contact": "Preferred contact method",
     "language": "Preferred language",
@@ -228,18 +228,15 @@ window.DREAMDECOR_TRANSLATIONS.en = {
   "upload": {
     "eyebrow": "Inspiration files",
     "title": "Bring your ideas with you.",
-    "copy": "Drop images here, or choose up to 3 images from your device.",
-    "drop": "Drop images here",
+    "copy": "Drop photos or short videos here, or choose them from your device.",
+    "drop": "Drop files here",
     "dropHint": "or tap to browse your photos",
     "choose": "Choose files",
     "done": "Done",
-    "permission": "Your phone may ask for permission to access your photos",
+    "permission": "Your phone may ask for permission to access photos or videos",
     "empty": "No files selected yet.",
     "trigger": "Choose inspiration files",
-    "hint": "Images only · up to 3 files",
-    "invalidFile": "Please choose images only (JPEG, PNG, WebP, or HEIC/HEIF).",
-    "tooLarge": "Each image must be 5 MB or smaller, and all images together must be 12 MB or smaller.",
-    "tooManyFiles": "You can add up to 3 images."
+    "hint": "Photos or short videos · tap to browse"
   }
 };
 

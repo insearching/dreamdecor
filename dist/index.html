@@ -11,9 +11,9 @@
     <link rel="apple-touch-icon" href="assets/logos/dreamdecor-icon.png" />
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css?rev=20261213" />
-    <link rel="stylesheet" href="overrides.css?rev=20261214-10" />
+    <link rel="stylesheet" href="overrides.css?rev=20261214-9" />
     <link rel="stylesheet" href="founder.css" />
-    <link rel="stylesheet" href="form-ui.css?rev=20261214-4" />
+    <link rel="stylesheet" href="form-ui.css?rev=20261213-3" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/timepicker-ui@4.8.0/dist/css/main.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.12.3/build/css/intlTelInput.css" />
@@ -133,9 +133,7 @@
 
       <section class="contact section-pad" id="contact">
         <div class="contact-copy"><p class="eyebrow" data-i18n="contactEyebrow">Have something in mind?</p><h2 data-i18n="contactTitle">Your vision. Our creativity.</h2><p data-i18n="contactText">Tell us a little about your event and we’ll be in touch with the next thoughtful step.</p><div class="contact-details"><a class="contact-link" href="mailto:dreamdecorbyuliana@gmail.com">dreamdecorbyuliana@gmail.com</a><a class="contact-link" href="tel:+17089271517">+1 708 927 1517</a><span>Chicago, IL 60618<br /><small>Chicago and suburbs</small></span></div></div>
-        <form class="quote-form" id="quoteForm"><label><span data-i18n="formName">Your name</span><input required name="name" placeholder="Jane Smith" /></label><label><span data-i18n="formEmail">Email address</span><input required type="email" name="email" placeholder="jane@email.com" /></label><label><span data-i18n="formType">What are you planning?</span><select name="type"><option>Weddings · Весілля</option><option>Bridal Showers · Передвесільні вечірки</option><option>Wedding Ceremonies · Весільні церемонії</option><option>Church Wedding Decor · Весільне оформлення церков</option><option>Anniversaries · Річниці</option><option>Birthday Parties · Дні народження</option><option>Baptisms &amp; Christenings · Хрестини</option><option>First Communions · Перше причастя</option><option>Baby Showers · Свята майбутніх мам</option><option>Gender Reveal Parties · Вечірки з розкриттям статі дитини</option><option>Graduation Parties · Випускні</option><option>Corporate Events · Корпоративні заходи</option><option>Private Celebrations · Приватне святкування</option><option>Other Special Occasions · Інші особливі події</option></select></label><label><span data-i18n="formMessage">A few details</span><textarea name="message" rows="3" placeholder="Date, feeling, guest count…"></textarea></label><!-- Upload file section temporarily disabled.
-        <label class="file-field"><span data-i18n="formPhotos">Inspiration photos</span><input id="photoInput" type="file" name="photos" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple /><small data-i18n="formPhotosHint">Add inspiration images (up to 3 files, 5 MB each).</small><strong id="fileNote"></strong></label>
-        --><button class="button button-dark" type="submit" data-i18n="formButton">Send inquiry</button><p class="form-note" id="formNote" role="status"></p></form>
+        <form class="quote-form" id="quoteForm"><label><span data-i18n="formName">Your name</span><input required name="name" placeholder="Jane Smith" /></label><label><span data-i18n="formEmail">Email address</span><input required type="email" name="email" placeholder="jane@email.com" /></label><label><span data-i18n="formType">What are you planning?</span><select name="type"><option>Weddings · Весілля</option><option>Bridal Showers · Передвесільні вечірки</option><option>Wedding Ceremonies · Весільні церемонії</option><option>Church Wedding Decor · Весільне оформлення церков</option><option>Anniversaries · Річниці</option><option>Birthday Parties · Дні народження</option><option>Baptisms &amp; Christenings · Хрестини</option><option>First Communions · Перше причастя</option><option>Baby Showers · Свята майбутніх мам</option><option>Gender Reveal Parties · Вечірки з розкриття статі дитини</option><option>Graduation Parties · Випускні</option><option>Corporate Events · Корпоративні заходи</option><option>Private Celebrations · Приватні святкування</option><option>Other Special Occasions · Інші особливі події</option></select></label><label><span data-i18n="formMessage">A few details</span><textarea name="message" rows="3" placeholder="Date, feeling, guest count…"></textarea></label><!-- Inspiration files temporarily disabled. Re-enable this field when uploads are needed. <label class="file-field"><span data-i18n="formPhotos">Inspiration photos</span><input id="photoInput" type="file" name="photos" accept="image/*,video/*" multiple /><small data-i18n="formPhotosHint">Add photos or short videos of the decor you love.</small><strong id="fileNote"></strong></label> --><button class="button button-dark" type="submit" data-i18n="formButton">Send inquiry</button><p class="form-note" id="formNote" role="status"></p></form>
       </section>
     </main>
 
@@ -153,16 +151,6 @@
         <h2 id="inquirySuccessTitle">Your inquiry was submitted successfully.</h2>
         <p>Thank you. DreamDecor will review your details and get back to you soon.</p>
         <button class="button button-dark" type="button" id="inquirySuccessClose">Close</button>
-      </div>
-    </div>
-
-    <div class="inquiry-error-modal" id="inquiryError" hidden>
-      <div class="inquiry-error-dialog" role="dialog" aria-modal="true" aria-labelledby="inquiryErrorTitle" aria-describedby="inquiryErrorMessage">
-        <p class="eyebrow">Something went wrong</p>
-        <h2 id="inquiryErrorTitle">We could not send your inquiry.</h2>
-        <p id="inquiryErrorMessage">Please try again or email us directly.</p>
-        <small id="inquiryErrorReference" class="inquiry-error-reference" hidden></small>
-        <button class="button button-dark" type="button" id="inquiryErrorClose">Close</button>
       </div>
     </div>
 
@@ -195,18 +183,18 @@
     <script src="content-enhancements.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.12.3/build/js/intlTelInput.min.js"></script>
     <script src="phone-input.js"></script>
-    <script src="form-ui.js?rev=20261214-2"></script>
-    <script src="mobile-file-mode.js?rev=20261214-1"></script>
-    <script src="locales/en.js?rev=20261214-9"></script>
-    <script src="locales/es.js?rev=20261214-9"></script>
-    <script src="locales/pl.js?rev=20261214-9"></script>
-    <script src="locales/uk.js?rev=20261214-9"></script>
+    <script src="form-ui.js"></script>
+    <script src="mobile-file-mode.js"></script>
+    <script src="locales/en.js?rev=20261214-8"></script>
+    <script src="locales/es.js?rev=20261214-8"></script>
+    <script src="locales/pl.js?rev=20261214-8"></script>
+    <script src="locales/uk.js?rev=20261214-8"></script>
     <script src="localization.js?rev=20261214-8"></script>
     <script src="localization-extra.js?rev=20261213-2"></script>
     <script src="language-picker.js?rev=20261214-3"></script>
+    <script>window.DREAMDECOR_INQUIRY_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyrNU9xGvFV7NE7rRlpIIkXyzzpqJFHt4BACWNe_vnDEvr6voqJSzaWqcZEX81L66hd/exec';</script>
     <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/timepicker-ui@4.8.0/dist/index.umd.js"></script>
-    <script>window.DREAMDECOR_INQUIRY_ENDPOINT = '/api/submit-inquiry.php';</script>
-    <script src="form-enhancements.js?rev=20261214-2"></script>
+    <script src="form-enhancements.js?rev=20261213-2"></script>
   </body>
 </html>

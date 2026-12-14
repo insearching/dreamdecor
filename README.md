@@ -18,18 +18,16 @@ Pushes to `main` automatically deploy `dist/` to GitHub Pages through the workfl
 
 ## Inquiry storage
 
-The inquiry form stores images on Hostinger and sends the inquiry metadata plus protected view links to the Apps Script receiver in `google-apps-script/Code.gs`.
+The inquiry form is wired for a private Google Sheet through the Apps Script receiver in `google-apps-script/Code.gs`.
 
 1. Create a private Google Sheet with a tab named `Inquiries`.
-2. Deploy `hostinger/api/submit-inquiry.php` and `hostinger/api/view-file.php` under the same public site, with `hostinger/private-storage/` writable by PHP and inaccessible to direct HTTP requests.
-3. Configure the PHP environment variables `DREAMDECOR_APPS_SCRIPT_URL`, `DREAMDECOR_PRIVATE_STORAGE` (optional), `DREAMDECOR_VIEW_BASE_URL` (recommended, ending in `/api/view-file.php?token=`), and `DREAMDECOR_ALLOWED_ORIGIN` only when the frontend uses another origin. Do not put Apps Script credentials in frontend code.
+2. Create a private Drive folder for inquiry uploads.
+3. Paste the Sheet ID and folder ID into `google-apps-script/Code.gs`. The folder ID is required for submissions with attachments.
 4. Deploy the script as a Web app executed as the owner, accessible to anyone.
 5. In the Apps Script editor, run `authorizeEmail` once and approve the requested permissions. The script uses `MailApp` to notify `ownerEmail` after a row is saved.
-6. Update the Apps Script deployment after every `Code.gs` change. The PHP endpoint calls that deployment server-to-server.
+6. Paste the deployed Web app URL into `window.DREAMDECOR_INQUIRY_ENDPOINT` in `dist/index.html`.
 
-Each successful form submission appends the inquiry to the sheet and sends the owner an email with the submitted details and tokenized image links. `Uploaded files` contains one clickable `view-file.php?token=...` link per line, alongside `Attachment count` and `Upload status`. If Apps Script fails, PHP deletes the just-created inquiry directory and returns an error to the browser.
+Each successful form submission appends the inquiry to the sheet and sends the owner an email with the submitted details. The visitor's email is set as the reply-to address so the owner can respond directly. If the Apps Script code changes, create a new web-app deployment version (or update the existing deployment) so the live endpoint uses the new code.
 
-The Sheet must remain private. The storage directory must remain private; only the token endpoint may serve image bytes inline. The public site receives no Google credentials.
-
-The Hostinger workflow publishes the contents of `dist/` plus `hostinger/` to the `release` branch root. Configure Hostinger to serve that published root. The GitHub Pages workflow remains separate and does not provide the PHP API.
+The Sheet and upload folder must remain owner-only. The public site receives no Google credentials and only submits inquiry data to the Web app endpoint.
 
