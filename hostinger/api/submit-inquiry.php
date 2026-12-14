@@ -126,6 +126,10 @@ function sendToAppsScript(string $url, array $payload): bool
     curl_setopt_array($curl, [
         CURLOPT_POST => true,
         CURLOPT_RETURNTRANSFER => true,
+        // Apps Script responds to POST requests with a 302 to its execution host.
+        // Keep the request as POST when following that redirect so doPost() runs.
+        CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_POSTREDIR => CURL_REDIR_POST_ALL,
         CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'Accept: application/json'],
         CURLOPT_POSTFIELDS => json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
         CURLOPT_CONNECTTIMEOUT => 8,
