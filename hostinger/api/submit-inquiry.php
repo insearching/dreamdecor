@@ -6,7 +6,7 @@ const MAX_FILE_BYTES = 5242880;
 const MAX_TOTAL_BYTES = 12582912;
 const RATE_WINDOW_SECONDS = 600;
 const RATE_LIMIT = 5;
-const APPS_SCRIPT_URL = '';
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzDsYux3ui-zPmivyF6o4bN91WxvdtFefDwslt8q0O-_zRLVYtzilPvQNe1xB7N858/exec';
 const VIEW_BASE_URL = '';
 
 $storageRoot = getenv('DREAMDECOR_PRIVATE_STORAGE') ?: dirname(__DIR__) . '/private-storage';
