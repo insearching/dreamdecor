@@ -1,0 +1,33 @@
+# DreamDecor by Uliana
+
+> DreamDecor is a Chicago event decor and styling studio creating warm, expressive settings for memorable celebrations.
+
+## What DreamDecor does
+
+- Table stories: layered tablescapes, florals, linens, and guest-facing details.
+- Styled spaces: visual direction for intimate dinners, celebrations, and launches.
+- Finishing touches: signage, stationery, welcome moments, and keepsakes.
+- Full event styling can include displays, backdrops, welcome stations, centerpieces, ceremony decor, balloon decor, florals, candle decor, fabric draping, and personalized details.
+
+## Service area
+
+Chicago, Illinois and Chicago suburbs.
+
+## Contact
+
+- Email: <mailto:dreamdecorbyuliana@gmail.com>
+- Phone: <tel:+17089271517>
+- Website: <https://chicagodreamdecor.com/>
+- Instagram: <https://www.instagram.com/chicagodreamdecor/>
+- Facebook: <https://www.facebook.com/profile.php?id=61557207431056>
+
+## Key pages
+
+- Home: <https://chicagodreamdecor.com/>
+- About: <https://chicagodreamdecor.com/about.html>
+- Contact and quote request: <https://chicagodreamdecor.com/contact.html>
+- Terms and booking information: <https://chicagodreamdecor.com/terms.html>
+
+## Agent notes
+
+The site publishes a Markdown homepage at <https://chicagodreamdecor.com/index.md> and an MCP Server Card at <https://chicagodreamdecor.com/.well-known/mcp/server-card.json>. Public content may be indexed for search; it is not licensed for AI model training.
