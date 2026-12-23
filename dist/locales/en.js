@@ -9,9 +9,9 @@ window.DREAMDECOR_TRANSLATIONS.en = {
     "Start a project"
   ],
   "hero": [
-    "Chicago · event decor and styling",
-    "Chicago Dream Decor <em>by Uliana</em>",
-    "Chicago Dream Decor is an event decor and styling studio serving Chicago and Chicago suburbs.",
+    "Chicago · events with feeling",
+    "Dream Decor <em>by Uliana</em>",
+    "Welcome to a world where every dream deserves beautiful decor.",
     "Tell us your dream"
   ],
   "intro": [
@@ -22,7 +22,7 @@ window.DREAMDECOR_TRANSLATIONS.en = {
   ],
   "story": {
     "eyebrow": "A founder’s story",
-    "title": "About Chicago Dream Decor<br><em>with a little story.</em>",
+    "title": "Every great dream begins<br><em>with a little story.</em>",
     "left": [
       "Hi, I’m Uliana, the founder of Dream Decor by Uliana.",
       "My journey into event decor began with a simple desire to create a special surprise for my sister. My very first backdrop was far from perfect — but when I saw the joy in her eyes, I realized I wanted to create more.",
@@ -35,8 +35,8 @@ window.DREAMDECOR_TRANSLATIONS.en = {
     "signature": "Your dream. Our inspiration.<br><em>With love, Uliana</em><small>Founder of Dream Decor by Uliana</small>"
   },
   "services": {
-    "eyebrow": "Chicago event decor services",
-    "title": "Chicago event decor<br><em>services.</em>",
+    "eyebrow": "What we do",
+    "title": "Details that set<br><em>the mood.</em>",
     "cards": [
       [
         "Table stories",
@@ -76,8 +76,8 @@ window.DREAMDECOR_TRANSLATIONS.en = {
     "closing": "To us, decor is more than just beauty. It is a way to bring your dreams to life — and that is exactly why Dream Decor exists."
   },
   "work": {
-    "eyebrow": "Chicago event decor portfolio",
-    "title": "Chicago event decor<br><em>portfolio.</em>",
+    "eyebrow": "Selected work",
+    "title": "Every celebration<br><em>tells a story.</em>",
     "projects": [
       [
         "Golden hour dinner",
@@ -135,8 +135,8 @@ window.DREAMDECOR_TRANSLATIONS.en = {
     "note": "Submitting an inquiry does not confirm a reservation. Your date is officially reserved after the agreement is signed and the initial payment is received."
   },
   "contact": {
-    "eyebrow": "Contact Chicago Dream Decor",
-    "title": "Contact Chicago Dream Decor",
+    "eyebrow": "Have something in mind?",
+    "title": "Your vision.<br><em>Our creativity.</em>",
     "text": "Tell us a little about your event and we’ll be in touch with the next thoughtful step.",
     "area": "Chicago and suburbs"
   },
