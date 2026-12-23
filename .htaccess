@@ -1,0 +1,16 @@
+Options -MultiViews
+DirectoryIndex index.html
+AddType text/markdown .md
+
+<IfModule mod_headers.c>
+  Header always set Link "<https://chicagodreamdecor.com/llms.txt>; rel=describedby; type=text/plain, <https://chicagodreamdecor.com/index.md>; rel=alternate; type=text/markdown"
+  Header always set Vary "Accept"
+  Header always set Access-Control-Allow-Origin "*"
+  Header always set Cache-Control "public, max-age=3600" env=REDIRECT_STATUS
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteRule ^$ index.md [L]
+</IfModule>

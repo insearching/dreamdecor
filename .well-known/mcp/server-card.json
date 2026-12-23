@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "com.chicagodreamdecor/site",
+    "title": "DreamDecor public site",
+    "version": "1.0.0"
+  },
+  "description": "Read-only agent discovery for DreamDecor by Uliana's public website and business information.",
+  "websiteUrl": "https://chicagodreamdecor.com/",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://chicagodreamdecor.com/"
+  },
+  "capabilities": {
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    }
+  }
+}
