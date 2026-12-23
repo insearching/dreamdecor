@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://chicagodreamdecor.com/</loc></url>
-  <url><loc>https://chicagodreamdecor.com/about.html</loc></url>
-  <url><loc>https://chicagodreamdecor.com/contact.html</loc></url>
-  <url><loc>https://chicagodreamdecor.com/terms.html</loc></url>
-  <url><loc>https://chicagodreamdecor.com/llms.txt</loc></url>
+  <url><loc>https://chicagodreamdecor.com/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://chicagodreamdecor.com/services.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://chicagodreamdecor.com/portfolio.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://chicagodreamdecor.com/about.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://chicagodreamdecor.com/contact.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://chicagodreamdecor.com/terms.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://chicagodreamdecor.com/index.md</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://chicagodreamdecor.com/llms.txt</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>

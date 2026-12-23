@@ -9,8 +9,8 @@ window.DREAMDECOR_TRANSLATIONS.uk = {
     "Почати проєкт"
   ],
   "hero": [
-    "Чикаго · події з настроєм",
-    "Dream Decor <em>by Uliana</em>",
+    "Чикаго · декор і стилізація подій",
+    "Chicago Dream Decor <em>by Uliana</em>",
     "Ласкаво просимо у світ, де кожна мрія заслуговує на красивий декор.",
     "Розкажіть про свою мрію"
   ],

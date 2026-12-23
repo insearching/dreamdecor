@@ -40,7 +40,8 @@ function createImageCarousel(root, images, label) {
   };
   const buildCards = () => {
   const folder = label === 'Events' ? 'events' : label === 'Details' ? 'details' : 'reviews';
-    track.innerHTML = images.map((image, imageIndex) => `<button class="image-carousel-card" type="button" data-index="${imageIndex}" aria-label="${label} ${imageIndex + 1} of ${images.length}"><img src="assets/${folder}/${image}" alt="" decoding="async" loading="${imageIndex === 0 ? 'eager' : 'lazy'}" fetchpriority="${imageIndex === 0 ? 'high' : 'auto'}" /></button>`).join('');
+    const altText = label === 'Events' ? 'Event decor photograph' : label === 'Details' ? 'Event decor detail photograph' : 'Client review screenshot';
+    track.innerHTML = images.map((image, imageIndex) => `<button class="image-carousel-card" type="button" data-index="${imageIndex}" aria-label="${label} ${imageIndex + 1} of ${images.length}"><img src="assets/${folder}/${image}" alt="${altText} ${imageIndex + 1}" decoding="async" loading="${imageIndex === 0 ? 'eager' : 'lazy'}" fetchpriority="${imageIndex === 0 ? 'high' : 'auto'}" /></button>`).join('');
     track.querySelectorAll('img').forEach((image) => {
       const card = image.closest('.image-carousel-card');
       const markLoaded = () => card.classList.add('is-loaded');

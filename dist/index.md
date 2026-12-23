@@ -1,6 +1,6 @@
-# DreamDecor by Uliana
+# Chicago Dream Decor
 
-DreamDecor creates warm, expressive event decor in Chicago and its suburbs. We turn ideas into personal, meaningful settings for weddings, proposals, family celebrations, private events, and corporate occasions.
+Chicago Dream Decor, also presented as Dream Decor by Uliana, is an event decor and styling studio serving Chicago and Chicago suburbs. The studio creates personal, meaningful settings for weddings, proposals, family celebrations, private events, and corporate occasions.
 
 ## Services
 
@@ -8,6 +8,8 @@ DreamDecor creates warm, expressive event decor in Chicago and its suburbs. We t
 - Styled spaces: complete visual direction for intimate dinners, celebrations, and launches.
 - The finishing touch: signage, stationery, welcome moments, and thoughtful keepsakes.
 - Event styling: displays and backdrops, welcome stations, centerpieces, ceremony and aisle decor, church decor, balloon decor, florals, candle decor, fabric draping, and personalized details.
+
+The site verifies event decor and styling services. It does not publish residential or commercial interior design services.
 
 ## Our story
 
@@ -24,3 +26,10 @@ Share your event date, setting, guest count, and the feeling you want to create.
 - Location: Chicago, IL 60618; Chicago and suburbs
 
 Request a quote at <https://chicagodreamdecor.com/contact.html>.
+
+## Important pages
+
+- Services: <https://chicagodreamdecor.com/services.html>
+- Portfolio: <https://chicagodreamdecor.com/portfolio.html>
+- About: <https://chicagodreamdecor.com/about.html>
+- Contact: <https://chicagodreamdecor.com/contact.html>
